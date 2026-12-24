@@ -11,7 +11,7 @@
 3. 토큰은 있는데 계정을 못 찾으면 같은 화면의 Variables에 `IG_USER_ID`(인스타그램 계정 ID)를 넣습니다.
 
 ## 토큰 갱신
-Meta 앱 대시보드에서 만든 토큰은 60일 뒤 만료됩니다. 50일쯤 됐을 때 같은 화면에서 새로 만들어 `IG_ACCESS_TOKEN` 값을 바꾸고 check-token을 실행합니다. 만료된 토큰으로는 발행이 멈추고 publish 실행이 실패로 표시됩니다.
+check-token 실행 결과에 토큰 만료일이 표시됩니다. 만료일이 있으면 그 전에 토큰을 새로 만들어 `IG_ACCESS_TOKEN` 값을 바꾸고 check-token을 다시 실행합니다. 만료된 토큰으로는 발행이 멈추고 publish 실행이 실패로 표시됩니다.
 
 ## 매일 작업
 1. `data/history.csv`와 이전 `posts/`를 읽고 이미 다룬 소식은 뺍니다.

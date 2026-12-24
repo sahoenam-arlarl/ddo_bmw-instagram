@@ -33,6 +33,7 @@ def find_account():
     seen, errors = [], []
     fixed = os.environ.get("IG_USER_ID", "").strip()
     lookups = [
+        (FB, "me/assigned_instagram_accounts?limit=100&fields=id,username", lambda r: r.get("data", [])),
         (FB, "me/accounts?limit=100&fields=instagram_business_account%7Bid,username%7D",
          lambda r: [p["instagram_business_account"] for p in r.get("data", []) if "instagram_business_account" in p]),
         (IG, "me?fields=user_id,username", lambda r: [{"id": r["user_id"], "username": r["username"]}]),
