@@ -16,6 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(sys.argv[1]).resolve()
 DATA = json.loads((OUT / "content.json").read_text(encoding="utf-8"))
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or "/opt/pw-browsers/chromium"
+HANDLE = "또비 @ddo_bmw"
 
 
 def E(s):
@@ -29,8 +30,7 @@ CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;overflow:hidden}
 body{font-family:P;font-weight:500;word-break:keep-all;background:var(--bg);color:var(--fg);display:flex;flex-direction:column}
-.bar{height:124px;flex:none;background:#000;color:#fff;display:flex;align-items:center;padding:0 60px 0 48px;font-size:40px;font-weight:700;letter-spacing:-.02em}
-.bar img{width:104px;height:104px;margin-right:18px}
+.bar{height:124px;flex:none;background:#000;color:#fff;display:flex;align-items:center;padding:0 60px;font-size:40px;font-weight:700;letter-spacing:-.02em}
 .bar span:last-child{margin-left:auto;font-size:32px;font-weight:500;letter-spacing:0}
 .photo{width:1080px;flex:none;object-fit:cover;display:block}
 .panel{flex:1;padding:44px 60px 40px;display:flex;flex-direction:column;min-height:0}
@@ -79,7 +79,7 @@ def thumb(r):
 
 def body(c, i, n):
     right = DATA["date"] if i == 1 else f"{i} / {n}"
-    bar = f'<div class="bar"><img src="{(ROOT / "assets/logo.png").as_uri()}"><span>{E(DATA["name"])}</span><span>{E(right)}</span></div>'
+    bar = f'<div class="bar"><span>{HANDLE}</span><span>{E(right)}</span></div>'
     has_photo = bool(c.get("photo"))
     if c["type"] == "calendar":
         rows = "".join(f'<div>{thumb(r)}<span><time>{E(r["date"])}</time><p>{E(r["text"])}</p></span></div>' for r in c["rows"])
