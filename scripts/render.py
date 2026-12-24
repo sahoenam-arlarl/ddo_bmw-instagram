@@ -51,6 +51,8 @@ dt{width:138px;flex:none}dd{font-weight:700;letter-spacing:-.02em}
 .price span{font-size:34px;width:222px;flex:none}
 .price b{font-size:46px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
 .price i{font-style:normal;font-size:28px;font-weight:700;display:block;letter-spacing:0;margin-top:4px}
+.nophoto h2{font-size:92px;margin-top:40px}
+.nophoto dl div{padding:26px 0}
 .src{font-size:25px;margin-top:auto;padding-top:20px}
 .cal{margin:auto 0}
 .cal div{display:flex;align-items:center;padding:28px 0;border-top:3px solid #444}
@@ -67,25 +69,30 @@ def photo(c):
     return path.as_uri()
 
 
+def thumb(r):
+    return f'<img src="{photo(r)}">' if r.get("photo") else ""
+
+
 def body(c, i, n):
     right = DATA["date"] if i == 1 else f"{i} / {n}"
     bar = f'<div class="bar"><img src="{(ROOT / "assets/logo.png").as_uri()}"><span>{E(DATA["name"])}</span><span>{E(right)}</span></div>'
+    has_photo = bool(c.get("photo"))
     if c["type"] == "calendar":
-        rows = "".join(f'<div><img src="{photo(r)}"><span><time>{E(r["date"])}</time><p>{E(r["text"])}</p></span></div>' for r in c["rows"])
+        rows = "".join(f'<div>{thumb(r)}<span><time>{E(r["date"])}</time><p>{E(r["text"])}</p></span></div>' for r in c["rows"])
         return f'{bar}<div class="panel"><h2>{E(c["title"])}</h2><div class="cal">{rows}</div><p class="src">{E(c["source"])}</p></div>'
     if c["type"] == "spec":
-        pic = f'<img class="photo" style="height:300px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">'
+        pic = f'<img class="photo" style="height:300px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">' if has_photo else ""
         rows = "".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a, b in c["specs"])
         note = f'<i>{E(c["price_note"])}</i>' if c.get("price_note") else ""
         return (f'{bar}{pic}<div class="panel spec"><h2>{E(c["title"])}</h2><dl>{rows}</dl>'
                 f'<div class="price"><span>가격</span><b>{E(c["price"])}{note}</b></div><p class="src">{E(c["source"])}</p></div>')
     height = 700 if c["type"] == "cover" else 608
-    pic = f'<img class="photo" style="height:{height}px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">'
+    pic = f'<img class="photo" style="height:{height}px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">' if has_photo else ""
     if c["type"] == "cover":
         return f'{bar}{pic}<div class="panel"><h1>{E(c["title"])}</h1><p class="sub">{E(c["sub"])}</p><p class="src">{E(c["source"])}</p></div>'
     size = min(176, int(600 / max(len(c["number"]), 1)))
     rows = "".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a, b in c["facts"])
-    return (f'{bar}{pic}<div class="panel"><h2>{E(c["title"])}</h2><div class="row"><div><div class="num" style="font-size:{size}px">{E(c["number"])}'
+    return (f'{bar}{pic}<div class="panel{"" if has_photo else " nophoto"}"><h2>{E(c["title"])}</h2><div class="row"><div><div class="num" style="font-size:{size}px">{E(c["number"])}'
             f'<small>{E(c["unit"])}</small></div><p class="cap">{E(c["caption"])}</p></div><dl>{rows}</dl></div><p class="src">{E(c["source"])}</p></div>')
 
 
