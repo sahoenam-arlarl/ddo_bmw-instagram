@@ -6,12 +6,12 @@
 `drafts/<날짜>/`에서 작성하고, `posts/<날짜>/`로 옮겨 main에 푸시하면 GitHub Actions가 그날(한국시간) 폴더만 발행합니다. 결과는 `posted.json`과 `data/history.csv`에 기록됩니다.
 
 ## 처음 한 번 설정
-1. Settings > Secrets and variables > Actions에 `IG_ACCESS_TOKEN`을 넣습니다.
+1. Settings > Secrets and variables > Actions에 `DDO_BMW_IG_ACCESS_TOKEN`을 넣습니다.
 2. Actions > check-token > Run workflow로 연결을 확인합니다. 아무것도 발행하지 않습니다.
 3. 토큰은 있는데 계정을 못 찾으면 같은 화면의 Variables에 `IG_USER_ID`(인스타그램 계정 ID)를 넣습니다.
 
 ## 토큰 갱신
-check-token 실행 결과에 토큰 만료일이 표시됩니다. 만료일이 있으면 그 전에 토큰을 새로 만들어 `IG_ACCESS_TOKEN` 값을 바꾸고 check-token을 다시 실행합니다. 만료된 토큰으로는 발행이 멈추고 publish 실행이 실패로 표시됩니다.
+check-token 실행 결과에 토큰 만료일이 표시됩니다. 만료일이 있으면 그 전에 토큰을 새로 만들어 `DDO_BMW_IG_ACCESS_TOKEN` 값을 바꾸고 check-token을 다시 실행합니다. 만료된 토큰으로는 발행이 멈추고 publish 실행이 실패로 표시됩니다.
 
 ## 매일 작업
 1. `data/history.csv`와 이전 `posts/`를 읽고 이미 다룬 소식은 뺍니다.

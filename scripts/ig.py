@@ -29,7 +29,7 @@ def call(base, path, **params):
 def find_account():
     """토큰으로 접근할 수 있는 계정 중 USERNAME을 찾아 (API 주소, 계정 ID)를 돌려준다."""
     if not TOKEN:
-        sys.exit("IG_ACCESS_TOKEN 시크릿이 비어 있습니다.")
+        sys.exit("DDO_BMW_IG_ACCESS_TOKEN 시크릿이 비어 있습니다.")
     seen, errors = [], []
     fixed = os.environ.get("IG_USER_ID", "").strip()
     lookups = [
