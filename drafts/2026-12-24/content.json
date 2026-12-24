@@ -1,8 +1,310 @@
-{"name":"또비 ddo_bmw","date":"2026. 12. 24","cards":[
-{"type":"cover","bg":"#FFD21F","fg":"#111111","photo":"bmw-m3.jpg","title":"전기 M3,\n850마력으로 온다","sub":"1월 7일 새벽 공개되는 M3와 세계 신차 소식 4가지","source":"출력은 BMW가 밝힌 잠정치 · 사진 BMW Group"},
-{"type":"car","bg":"#1D2FD6","fg":"#FFFFFF","photo":"bmw-m3-rear.jpg","short":"BMW 전기 M3","title":"BMW, 첫 순수 전기 M3\nCES에서 세계 최초 공개","number":"850","unit":"마력","caption":"약 625kW, 양산 전 잠정치","facts":[["구동","바퀴마다 1개, 모터 4개"],["주행거리","약 650km (WLTP, 잠정)"],["공개","한국시간 1월 7일 0시 15분"]],"source":"출처·사진 BMW Group"},
-{"type":"car","bg":"#C9211B","fg":"#FFFFFF","photo":"peugeot-e208-gti.jpg","focus":"50% 62%","short":"푸조 E-208 GTi","title":"GTi의 귀환, 푸조 E-208 GTi\n영국 전시장 도착","number":"5.5","unit":"초","caption":"시속 0-62마일(약 100km) 가속","facts":[["출력","281마력, 앞바퀴굴림"],["주행거리","352~375km (WLTP)"],["영국 가격","34,995파운드부터"]],"source":"출처 autoevolution · 사진 Peugeot"},
-{"type":"car","bg":"#B5CDBD","fg":"#10231A","photo":"jaecoo-et.jpg","focus":"50% 60%","short":"재쿠 ET","title":"체리자동차, 재쿠 ET로\n캐나다 첫 진출","number":"443","unit":"km","caption":"1회 충전 주행거리,\n캐나다 천연자원부 기준","facts":[["출력","최고 473hp, 듀얼 모터"],["급속충전","30→80% 약 15분"],["가격","미공개, 사전예약 중"]],"source":"출처 autoevolution · 사진 OMODA & JAECOO"},
-{"type":"car","bg":"#EDB9C4","fg":"#2B0F18","photo":"porsche-718.jpg","short":"포르쉐 718 박스터","title":"포르쉐 718 박스터,\n전기차로 돌아온다","number":"3","unit":"초 미만","caption":"시속 100km까지 가속,\n최상위 모델 기준","facts":[["공개","2027년 2월 23일"],["구동","뒷바퀴굴림 전용"],["배터리","800V, 좌석 바로 뒤 배치"]],"source":"출처 Porsche Newsroom, Auto Express · 사진 Porsche AG"},
-{"type":"calendar","bg":"#111111","fg":"#FFFFFF","accent":"#FFD21F","title":"저장해 두세요, 다가오는 신차 일정","rows":[{"photo":"bmw-m3.jpg","date":"1월 7일","text":"BMW 전기 M3 공개\nCES 2027, 0시 15분"},{"photo":"jaecoo-et.jpg","date":"2월 중","text":"재쿠 ET 일반 공개\n캐나다 토론토 오토쇼"},{"photo":"porsche-718-tunnel.jpg","date":"2월 23일","text":"포르쉐 전기 718 박스터\n세계 최초 공개"}],"source":"한국시간 기준 · 사진 BMW Group, OMODA & JAECOO, Porsche AG"}
-]}
+{
+ "name": "또비 ddo_bmw",
+ "date": "2026. 12. 24",
+ "cards": [
+  {
+   "type": "cover",
+   "bg": "#FFD21F",
+   "fg": "#111111",
+   "photo": "bmw-m3.jpg",
+   "title": "전기 M3,\n850마력으로 온다",
+   "sub": "성능부터 제원, 가격까지\n이번 주 세계 신차 4대 정리",
+   "source": "출력은 BMW가 밝힌 잠정치 · 사진 BMW Group"
+  },
+  {
+   "type": "car",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "photo": "bmw-m3-rear.jpg",
+   "short": "BMW 전기 M3",
+   "title": "BMW, 첫 순수 전기 M3\nCES에서 세계 최초 공개",
+   "number": "850",
+   "unit": "마력",
+   "caption": "약 625kW, 양산 전 잠정치",
+   "facts": [
+    [
+     "공개",
+     "한국시간 1월 7일 0시 15분"
+    ],
+    [
+     "장소",
+     "미국 라스베이거스 CES"
+    ],
+    [
+     "중계",
+     "BMW 그룹 유튜브 생중계"
+    ]
+   ],
+   "source": "출처·사진 BMW Group"
+  },
+  {
+   "type": "spec",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "title": "BMW 전기 M3 성능·제원",
+   "photo": "bmw-m3-side.jpg",
+   "focus": "50% 36%",
+   "specs": [
+    [
+     "최고출력",
+     "약 850마력 (625kW)"
+    ],
+    [
+     "최대토크",
+     "1,200Nm"
+    ],
+    [
+     "구동",
+     "모터 4개, 네 바퀴 개별 구동"
+    ],
+    [
+     "배터리",
+     "100kWh 이상, 800V"
+    ],
+    [
+     "주행거리",
+     "약 650km (WLTP)"
+    ],
+    [
+     "급속충전",
+     "최대 약 420kW"
+    ],
+    [
+     "0→100km/h",
+     "미공개"
+    ]
+   ],
+   "price": "미공개",
+   "price_note": "BMW가 아직 밝히지 않음",
+   "source": "BMW가 밝힌 양산 전 잠정치 · 사진 BMW Group"
+  },
+  {
+   "type": "car",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "photo": "peugeot-e208-gti.jpg",
+   "focus": "50% 62%",
+   "short": "푸조 E-208 GTi",
+   "title": "GTi의 귀환, 푸조 E-208 GTi\n영국 전시장 도착",
+   "number": "5.5",
+   "unit": "초",
+   "caption": "시속 0-62마일(약 100km) 가속",
+   "facts": [
+    [
+     "차체",
+     "높이 25mm 낮춤"
+    ],
+    [
+     "앞바퀴",
+     "기계식 차동제한장치"
+    ],
+    [
+     "보증",
+     "최대 8년 / 16만 km"
+    ]
+   ],
+   "source": "출처 Peugeot, autoevolution · 사진 Peugeot"
+  },
+  {
+   "type": "spec",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "title": "푸조 E-208 GTi 성능·제원",
+   "photo": "peugeot-e208-gti-rear.jpg",
+   "focus": "50% 47%",
+   "specs": [
+    [
+     "최고출력",
+     "281마력"
+    ],
+    [
+     "최대토크",
+     "345Nm"
+    ],
+    [
+     "0→62mph",
+     "5.5초 (약 100km/h)"
+    ],
+    [
+     "최고속도",
+     "180km/h (112mph) 제한"
+    ],
+    [
+     "배터리",
+     "54kWh (사용 가능 51kWh)"
+    ],
+    [
+     "주행거리",
+     "352~375km (WLTP)"
+    ],
+    [
+     "급속충전",
+     "최대 100kW, 20→80% 30분 미만"
+    ]
+   ],
+   "price": "34,995파운드부터",
+   "price_note": "영국 시작 가격",
+   "source": "출처·사진 Peugeot"
+  },
+  {
+   "type": "car",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "photo": "jaecoo-et.jpg",
+   "focus": "50% 60%",
+   "short": "재쿠 ET",
+   "title": "체리자동차, 재쿠 ET로\n캐나다 첫 진출",
+   "number": "443",
+   "unit": "km",
+   "caption": "1회 충전 주행거리,\n캐나다 천연자원부 기준",
+   "facts": [
+    [
+     "공개",
+     "2월 캐나다 토론토 오토쇼"
+    ],
+    [
+     "판매",
+     "2027년 1분기 딜러 입고"
+    ],
+    [
+     "예약",
+     "100캐나다달러, 환불 가능"
+    ]
+   ],
+   "source": "출처 autoevolution · 사진 OMODA & JAECOO"
+  },
+  {
+   "type": "spec",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "title": "재쿠 ET 성능·제원",
+   "photo": "jaecoo-et.jpg",
+   "focus": "50% 52%",
+   "specs": [
+    [
+     "최고출력",
+     "473hp, 듀얼 모터 사륜구동"
+    ],
+    [
+     "최대토크",
+     "663Nm"
+    ],
+    [
+     "0→100km/h",
+     "4.8초"
+    ],
+    [
+     "배터리",
+     "100kWh NMC, 800V"
+    ],
+    [
+     "주행거리",
+     "443km (캐나다 기준)"
+    ],
+    [
+     "급속충전",
+     "최대 290kW, 30→80% 약 15분"
+    ],
+    [
+     "차체",
+     "길이 4,980mm, 5인승"
+    ]
+   ],
+   "price": "미공개",
+   "price_note": "캐나다 사전예약 중",
+   "source": "출처 Auto123, autoevolution · 사진 OMODA & JAECOO"
+  },
+  {
+   "type": "car",
+   "bg": "#EDB9C4",
+   "fg": "#2B0F18",
+   "photo": "porsche-718.jpg",
+   "short": "포르쉐 718 박스터",
+   "title": "포르쉐 718 박스터,\n전기차로 돌아온다",
+   "number": "3",
+   "unit": "초 미만",
+   "caption": "시속 100km까지 가속,\n최상위 모델 기준",
+   "facts": [
+    [
+     "공개",
+     "2027년 2월 23일"
+    ],
+    [
+     "특징",
+     "포르쉐 첫 2도어 전기 스포츠카"
+    ],
+    [
+     "출력",
+     "718 역사상 최고, 수치 미공개"
+    ]
+   ],
+   "source": "출처 Porsche Newsroom, Auto Express · 사진 Porsche AG"
+  },
+  {
+   "type": "spec",
+   "bg": "#EDB9C4",
+   "fg": "#2B0F18",
+   "title": "포르쉐 전기 718 성능·제원",
+   "photo": "porsche-718-tunnel.jpg",
+   "focus": "50% 80%",
+   "specs": [
+    [
+     "0→100km/h",
+     "3초 미만 (최상위 모델)"
+    ],
+    [
+     "최고속도",
+     "250km/h 이상 (최상위 모델)"
+    ],
+    [
+     "구동",
+     "전 모델 뒷바퀴굴림"
+    ],
+    [
+     "배터리",
+     "800V, 용량 미공개"
+    ],
+    [
+     "무게 배분",
+     "앞 40 : 뒤 60"
+    ],
+    [
+     "변속 모드",
+     "7단 PDK를 재현한 E-Shift"
+    ],
+    [
+     "출력·주행거리",
+     "미공개"
+    ]
+   ],
+   "price": "미공개",
+   "price_note": "신차 공개는 2월 23일",
+   "source": "출처 Porsche Newsroom, Auto Express · 사진 Porsche AG"
+  },
+  {
+   "type": "calendar",
+   "bg": "#111111",
+   "fg": "#FFFFFF",
+   "accent": "#FFD21F",
+   "title": "저장해 두세요, 다가오는 신차 일정",
+   "rows": [
+    {
+     "photo": "bmw-m3.jpg",
+     "date": "1월 7일",
+     "text": "BMW 전기 M3 공개\nCES 2027, 0시 15분"
+    },
+    {
+     "photo": "jaecoo-et.jpg",
+     "date": "2월 중",
+     "text": "재쿠 ET 일반 공개\n캐나다 토론토 오토쇼"
+    },
+    {
+     "photo": "porsche-718-tunnel.jpg",
+     "date": "2월 23일",
+     "text": "포르쉐 전기 718 박스터\n세계 최초 공개"
+    }
+   ],
+   "source": "한국시간 기준 · 사진 BMW Group, OMODA & JAECOO, Porsche AG"
+  }
+ ]
+}
