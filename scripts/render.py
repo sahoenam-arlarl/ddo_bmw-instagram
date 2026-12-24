@@ -4,6 +4,7 @@
 import html
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -59,6 +60,9 @@ dt{width:138px;flex:none}dd{font-weight:700;letter-spacing:-.02em}
 .cal img{width:330px;height:206px;object-fit:cover;margin-right:40px}
 .cal time{display:block;font-size:64px;font-weight:900;letter-spacing:-.05em;color:var(--ac);line-height:1.1;margin-bottom:12px}
 .cal p{font-size:37px;line-height:1.35;font-weight:700;letter-spacing:-.02em}
+.follow h1{font-size:104px}
+.follow.nophoto h1{font-size:122px;margin-top:140px}
+.btn{align-self:flex-start;background:var(--fg);color:var(--bg);font-size:50px;font-weight:900;letter-spacing:-.02em;padding:24px 44px;margin-top:34px}
 """.replace("FONTS", (ROOT / "fonts").as_uri())
 
 
@@ -80,6 +84,10 @@ def body(c, i, n):
     if c["type"] == "calendar":
         rows = "".join(f'<div>{thumb(r)}<span><time>{E(r["date"])}</time><p>{E(r["text"])}</p></span></div>' for r in c["rows"])
         return f'{bar}<div class="panel"><h2>{E(c["title"])}</h2><div class="cal">{rows}</div><p class="src">{E(c["source"])}</p></div>'
+    if c["type"] == "follow":
+        pic = f'<img class="photo" style="height:600px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">' if has_photo else ""
+        return (f'{bar}{pic}<div class="panel follow{"" if has_photo else " nophoto"}"><h1>{E(c["title"])}</h1><p class="sub">{E(c["sub"])}</p>'
+                f'<p class="btn">@ddo_bmw 팔로우</p><p class="src">{E(c["source"])}</p></div>')
     if c["type"] == "spec":
         pic = f'<img class="photo" style="height:300px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">' if has_photo else ""
         rows = "".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a, b in c["specs"])
@@ -96,7 +104,21 @@ def body(c, i, n):
             f'<small>{E(c["unit"])}</small></div><p class="cap">{E(c["caption"])}</p></div><dl>{rows}</dl></div><p class="src">{E(c["source"])}</p></div>')
 
 
-cards = DATA["cards"]
+def follow_card():
+    """모든 게시물의 마지막 장. 표지 색과 사진을 이어받고, 사고 편에는 사진을 넣지 않는다."""
+    cover = DATA["cards"][0]
+    card = {"type": "follow", "bg": cover["bg"], "fg": cover["fg"], "source": "",
+            "title": "매일 아침,\n새로운 자동차 소식",
+            "sub": "이런 정보가 궁금하다면\n팔로우하고 매일 받아보세요"}
+    if cover.get("photo") and DATA.get("kind") != "accident":
+        credit = re.search(r"사진 .*", cover["source"])
+        card.update(photo=cover["photo"], focus=cover.get("focus", "50% 50%"), source=credit.group() if credit else cover["source"])
+    return card
+
+
+cards = DATA["cards"] + [follow_card()]
+if len(cards) > 10:
+    sys.exit(f"팔로우 안내를 포함해 {len(cards)}장입니다. 인스타그램 한도는 10장이니 content.json을 9장 이하로 줄이세요.")
 with tempfile.TemporaryDirectory() as t:
     for i, c in enumerate(cards, 1):
         page, png = pathlib.Path(t, "p.html"), pathlib.Path(t, "p.png")
