@@ -1,0 +1,240 @@
+{
+ "name": "또비 ddo_bmw",
+ "date": "2026. 12. 25",
+ "kind": "news",
+ "topic": "디펜더 다카르 등 새해 초 신차 3대",
+ "cards": [
+  {
+   "type": "cover",
+   "bg": "#FFD21F",
+   "fg": "#111111",
+   "photo": "defender-dakar.jpg",
+   "title": "다카르 경주차,\n도로로 나온다",
+   "sub": "디펜더, 토요타, 지커까지\n새해 초 만날 신차 3대의 성능·제원·가격",
+   "source": "사진 Land Rover"
+  },
+  {
+   "type": "car",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "photo": "defender-dakar.jpg",
+   "short": "디펜더 다카르",
+   "title": "디펜더 다카르,\n내년 초 예약 시작",
+   "number": "635",
+   "unit": "마력",
+   "caption": "4.4리터 트윈터보 V8",
+   "facts": [
+    [
+     "정체",
+     "다카르 랠리 경주차의 도로용"
+    ],
+    [
+     "예약",
+     "2027년 초"
+    ],
+    [
+     "세부",
+     "1월 다카르 랠리에서 공개"
+    ]
+   ],
+   "source": "출처·사진 Land Rover"
+  },
+  {
+   "type": "spec",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "title": "디펜더 다카르 성능·제원",
+   "photo": "defender-dakar-rear.jpg",
+   "focus": "50% 24%",
+   "specs": [
+    [
+     "엔진",
+     "4.4리터 V8 트윈터보"
+    ],
+    [
+     "최고출력",
+     "635마력 (PS)"
+    ],
+    [
+     "최대토크",
+     "750Nm"
+    ],
+    [
+     "타이어·휠",
+     "35인치 타이어, 20인치 단조 휠"
+    ],
+    [
+     "서스펜션",
+     "코일 스프링, 빌슈타인 댐퍼"
+    ],
+    [
+     "좌석",
+     "2+2, 앞좌석 레이싱 시트"
+    ],
+    [
+     "0→100km/h",
+     "미공개"
+    ]
+   ],
+   "price": "미공개",
+   "price_note": "예약은 2027년 초 시작",
+   "source": "출처·사진 Land Rover"
+  },
+  {
+   "type": "car",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "photo": "gr-corolla-morizo-rr.jpg",
+   "focus": "50% 65%",
+   "short": "GR 코롤라 모리조 RR",
+   "title": "GR 코롤라 모리조 RR,\n1월 도쿄서 공개",
+   "number": "5",
+   "unit": "인승",
+   "caption": "뒷좌석을 그대로 살린\n고성능 해치백",
+   "facts": [
+    [
+     "공개",
+     "1월 15일 개막 도쿄 오토살롱"
+    ],
+    [
+     "개발",
+     "슈퍼 다이큐, 뉘르부르크링"
+    ],
+    [
+     "단계",
+     "양산 예정, 시제차 전시"
+    ]
+   ],
+   "source": "출처 Toyota, Motor1 · 사진 Toyota (시제차)"
+  },
+  {
+   "type": "spec",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "title": "GR 코롤라 모리조 RR 제원",
+   "photo": "gr-corolla-morizo-rr.jpg",
+   "focus": "50% 44%",
+   "specs": [
+    [
+     "변속기",
+     "8단 자동"
+    ],
+    [
+     "좌석",
+     "5인승"
+    ],
+    [
+     "타이어",
+     "235/40 ZR18"
+    ],
+    [
+     "휠",
+     "BBS 단조 휠"
+    ],
+    [
+     "외관",
+     "카본 보닛, 카본 리어 윙"
+    ],
+    [
+     "출력·토크",
+     "미공개"
+    ],
+    [
+     "0→100km/h",
+     "미공개"
+    ]
+   ],
+   "price": "미공개",
+   "price_note": "출시일과 판매 국가도 6월 기준 미정",
+   "source": "6월 공개된 콘셉트 기준 · 출처 Toyota, Motor1 · 사진 Toyota (시제차)"
+  },
+  {
+   "type": "car",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "short": "지커 001",
+   "title": "지커 001 2027년형,\n중국 사전판매 시작",
+   "number": "5.5",
+   "unit": "분",
+   "caption": "배터리 10→80% 충전,\n제조사 발표 최단 시간",
+   "facts": [
+    [
+     "출시",
+     "1월 8일 중국, 인도도 시작"
+    ],
+    [
+     "충전",
+     "최대 1.32MW"
+    ],
+    [
+     "트림",
+     "Max, Ultra, Ultra+"
+    ]
+   ],
+   "source": "출처 CnEVPost"
+  },
+  {
+   "type": "spec",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "title": "지커 001 (2027년형)\n성능·제원",
+   "specs": [
+    [
+     "최고출력",
+     "680kW (약 912hp), Max는 370kW"
+    ],
+    [
+     "0→100km/h",
+     "최단 2.83초, Max는 4.98초"
+    ],
+    [
+     "최고속도",
+     "280km/h (Ultra, Ultra+)"
+    ],
+    [
+     "배터리",
+     "95kWh, 선택 103kWh (900V)"
+    ],
+    [
+     "주행거리",
+     "최대 760km, 선택 810km (CLTC)"
+    ],
+    [
+     "급속충전",
+     "10→80% 5.5분, 103kWh는 10분"
+    ],
+    [
+     "차체",
+     "길이 4,977mm, 휠베이스 3,005mm"
+    ]
+   ],
+   "price": "미공개",
+   "price_note": "현행 2026년형은 중국 269,800위안부터",
+   "source": "출처 CnEVPost"
+  },
+  {
+   "type": "calendar",
+   "bg": "#111111",
+   "fg": "#FFFFFF",
+   "accent": "#FFD21F",
+   "title": "저장해 두세요, 다가오는 신차 일정",
+   "rows": [
+    {
+     "date": "1월 8일",
+     "text": "지커 001 중국 출시\n지리 갤럭시 TT 유럽 첫 공개 (브뤼셀 모터쇼)"
+    },
+    {
+     "photo": "gr-corolla-morizo-rr.jpg",
+     "date": "1월 15~17일",
+     "text": "GR 코롤라 모리조 RR 공개\n일본 도쿄 오토살롱"
+    },
+    {
+     "photo": "defender-dakar.jpg",
+     "date": "2027년 초",
+     "text": "디펜더 다카르\n예약 시작"
+    }
+   ],
+   "source": "출처 CnEVPost, CarNewsChina, Toyota, Land Rover · 사진 Toyota, Land Rover"
+  }
+ ]
+}
