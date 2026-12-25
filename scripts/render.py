@@ -60,6 +60,17 @@ dt{width:138px;flex:none}dd{font-weight:700;letter-spacing:-.02em}
 .cal img{width:330px;height:206px;object-fit:cover;margin-right:40px}
 .cal time{display:block;font-size:64px;font-weight:900;letter-spacing:-.05em;color:var(--ac);line-height:1.1;margin-bottom:12px}
 .cal p{font-size:37px;line-height:1.35;font-weight:700;letter-spacing:-.02em}
+.rank h2{font-size:54px}
+.rank .per{font-size:30px;font-weight:700;margin-top:12px}
+.rank ol{list-style:none;margin-top:22px;flex:1;display:flex;flex-direction:column}
+.rank li{flex:1;display:flex;align-items:center;border-top:2px solid currentColor}
+.rank .no{width:84px;flex:none;font-size:46px;font-weight:900;letter-spacing:-.04em}
+.rank .nm{flex:1;font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.12}
+.rank .nm small{font-size:25px;font-weight:500;letter-spacing:0;margin-left:12px}
+.rank .val{font-size:44px;font-weight:900;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.rank .dif{width:200px;flex:none;font-size:28px;font-weight:700;text-align:right;white-space:nowrap}
+.rank .top .no,.rank .top .nm,.rank .top .val{font-size:54px}
+.rank .src{margin-top:0;padding-top:16px;line-height:1.35}
 .follow h1{font-size:104px}
 .follow.nophoto h1{font-size:122px;margin-top:140px}
 .btn{align-self:flex-start;background:var(--fg);color:var(--bg);font-size:50px;font-weight:900;letter-spacing:-.02em;padding:24px 44px;margin-top:34px}
@@ -84,6 +95,12 @@ def body(c, i, n):
     if c["type"] == "calendar":
         rows = "".join(f'<div>{thumb(r)}<span><time>{E(r["date"])}</time><p>{E(r["text"])}</p></span></div>' for r in c["rows"])
         return f'{bar}<div class="panel"><h2>{E(c["title"])}</h2><div class="cal">{rows}</div><p class="src">{E(c["source"])}</p></div>'
+    if c["type"] == "rank":
+        # rows: [순위, 이름, 보조 설명, 값, 증감]. 값이나 증감이 없으면 빈 문자열
+        rows = "".join(f'<li class="{"top" if str(no) == "1" else ""}"><span class="no">{E(no)}</span><span class="nm">{E(name)}{f"<small>{E(sub)}</small>" if sub else ""}</span>'
+                       f'<span class="val">{E(val)}</span>{f"<span class=dif>{E(dif)}</span>" if dif else ""}</li>' for no, name, sub, val, dif in c["rows"])
+        return (f'{bar}<div class="panel rank"><h2>{E(c["title"])}</h2><p class="per">{E(c["period"])}</p><ol>{rows}</ol>'
+                f'<p class="src">{E(c["source"])}</p></div>')
     if c["type"] == "follow":
         pic = f'<img class="photo" style="height:600px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">' if has_photo else ""
         return (f'{bar}{pic}<div class="panel follow{"" if has_photo else " nophoto"}"><h1>{E(c["title"])}</h1><p class="sub">{E(c["sub"])}</p>'
