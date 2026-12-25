@@ -1,0 +1,235 @@
+{
+ "name": "또비 ddo_bmw",
+ "date": "2026. 12. 26",
+ "kind": "news",
+ "topic": "지프 리콘 등 새 시장으로 나가는 SUV 3대",
+ "cards": [
+  {
+   "type": "cover",
+   "bg": "#FFD21F",
+   "fg": "#111111",
+   "photo": "jeep-recon.jpg",
+   "title": "문 떼고 달리는\n전기 지프",
+   "sub": "지프 리콘, 폭스바겐 9X, 샤오펑 L05\n새 시장으로 나가는 SUV 3대",
+   "source": "사진 Jeep (Stellantis)"
+  },
+  {
+   "type": "car",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "photo": "jeep-recon.jpg",
+   "short": "지프 리콘",
+   "title": "전기 오프로더 지프 리콘,\n1월 유럽 첫 공개",
+   "number": "650",
+   "unit": "마력",
+   "caption": "앞뒤 모터 2개, 사륜구동",
+   "facts": [
+    [
+     "공개",
+     "1월 8일 브뤼셀 모터쇼"
+    ],
+    [
+     "특징",
+     "문을 뗄 수 있는 전기 SUV"
+    ],
+    [
+     "판매",
+     "미국은 이미 가격 공개"
+    ]
+   ],
+   "source": "출처·사진 Jeep (Stellantis) · 가격 MoparInsiders"
+  },
+  {
+   "type": "spec",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "title": "지프 리콘 성능·제원",
+   "photo": "jeep-recon-snow.jpg",
+   "focus": "50% 45%",
+   "specs": [
+    [
+     "최고출력",
+     "650마력 (hp)"
+    ],
+    [
+     "최대토크",
+     "840Nm"
+    ],
+    [
+     "0→100km/h",
+     "최단 3.7초"
+    ],
+    [
+     "배터리",
+     "100kWh, 400V"
+    ],
+    [
+     "주행거리",
+     "최대 약 402km (제조사 예상)"
+    ],
+    [
+     "최저지상고",
+     "9.4인치, 약 24cm (모압)"
+    ],
+    [
+     "타이어",
+     "33인치 (모압)"
+    ]
+   ],
+   "price": "65,000달러부터",
+   "price_note": "미국 모압 트림, 운송비 별도 · 유럽 가격 미공개",
+   "source": "북미 발표 기준 · 출처·사진 Jeep (Stellantis) · 가격 MoparInsiders"
+  },
+  {
+   "type": "car",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "photo": "vw-id-era-9x.jpg",
+   "focus": "50% 65%",
+   "short": "폭스바겐 ID. ERA 9X",
+   "title": "중국서 개발한 전동 폭스바겐,\n첫 수출지는 베트남",
+   "number": "1,651",
+   "unit": "km",
+   "caption": "배터리와 기름을 가득 채웠을 때,\n중국 CLTC 기준",
+   "facts": [
+    [
+     "출시",
+     "12월 24일 베트남 호찌민"
+    ],
+    [
+     "인도",
+     "2027년 1월 시작"
+    ],
+    [
+     "좌석",
+     "2+2+2 배열 6인승"
+    ]
+   ],
+   "source": "출처 CarNewsChina, Global China EV · 사진 Volkswagen"
+  },
+  {
+   "type": "spec",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "title": "폭스바겐 ID. ERA 9X 성능·제원",
+   "photo": "vw-id-era-9x-stage.jpg",
+   "focus": "50% 74%",
+   "specs": [
+    [
+     "방식",
+     "1.5 터보 엔진은 발전만 담당"
+    ],
+    [
+     "최고출력",
+     "380kW (약 510hp), 사륜구동"
+    ],
+    [
+     "최대토크",
+     "660Nm"
+    ],
+    [
+     "0→100km/h",
+     "5.6초"
+    ],
+    [
+     "배터리",
+     "65.2kWh, 800V"
+    ],
+    [
+     "전기 주행",
+     "406km (CLTC)"
+    ],
+    [
+     "차체",
+     "길이 5,207mm, 휠베이스 3,070mm"
+    ]
+   ],
+   "price": "29억 9,900만 동부터",
+   "price_note": "베트남 가격 · 중국은 309,800위안부터",
+   "source": "출처 CarNewsChina, Global China EV · 사진 Volkswagen"
+  },
+  {
+   "type": "car",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "short": "샤오펑 L05",
+   "title": "샤오펑 전기 SUV L05,\n유럽 데뷔 확정",
+   "number": "635",
+   "unit": "km",
+   "caption": "중국 전기차 모델 최대,\nCLTC 기준",
+   "facts": [
+    [
+     "공개",
+     "1월 8일 브뤼셀 모터쇼"
+    ],
+    [
+     "발표 예정",
+     "유럽 가격, 제원, 출시 시기"
+    ],
+    [
+     "좌석",
+     "5인승"
+    ]
+   ],
+   "source": "출처 XPENG, electrive, CnEVPost"
+  },
+  {
+   "type": "spec",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "title": "샤오펑 L05 성능·제원\n(중국 전기차 모델)",
+   "specs": [
+    [
+     "최고출력",
+     "183kW (약 245마력), 뒷바퀴굴림"
+    ],
+    [
+     "배터리",
+     "LFP 58.2kWh / 71.1kWh"
+    ],
+    [
+     "주행거리",
+     "535~635km (CLTC)"
+    ],
+    [
+     "차체",
+     "길이 4,870mm, 휠베이스 2,940mm"
+    ],
+    [
+     "트렁크",
+     "702리터, 최대 1,913리터"
+    ],
+    [
+     "앞 트렁크",
+     "102리터"
+    ]
+   ],
+   "price": "144,800위안부터",
+   "price_note": "중국 정가 · 유럽 가격 미공개",
+   "source": "출처 XPENG, electrive, CnEVPost"
+  },
+  {
+   "type": "calendar",
+   "bg": "#111111",
+   "fg": "#FFFFFF",
+   "accent": "#FFD21F",
+   "title": "저장해 두세요, 1월 신차 일정",
+   "rows": [
+    {
+     "date": "1월 6일",
+     "text": "기아 PBV 콘셉트카 4대 공개\nCES 2027 미디어데이, 오전 6시"
+    },
+    {
+     "photo": "jeep-recon-snow.jpg",
+     "date": "1월 8일",
+     "text": "지프 리콘 유럽 첫 공개\n브뤼셀 모터쇼, 오후 5시 55분"
+    },
+    {
+     "date": "1월 8일",
+     "text": "샤오펑 L05 유럽 가격·제원 발표 예정\n브뤼셀 모터쇼, 오후 8시"
+    }
+   ],
+   "source": "한국시간 기준 · 출처 Kia, Jeep, XPENG · 사진 Jeep (Stellantis)"
+  }
+ ]
+}
