@@ -12,6 +12,8 @@ import tempfile
 
 from PIL import Image
 
+import roads
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(sys.argv[1]).resolve()
 DATA = json.loads((OUT / "content.json").read_text(encoding="utf-8"))
@@ -62,6 +64,18 @@ dt{width:138px;flex:none}dd{font-weight:700;letter-spacing:-.02em}
 .cal p{font-size:37px;line-height:1.35;font-weight:700;letter-spacing:-.02em}
 .follow h1{font-size:104px}
 .follow.nophoto h1{font-size:122px;margin-top:140px}
+.case h2{font-size:60px}
+.ratio{display:flex;margin-top:28px;font-weight:900;color:#fff}
+.ratio div{padding:16px 22px 18px;min-width:190px;white-space:nowrap;letter-spacing:-.03em}
+.ratio span{display:block;font-size:28px;letter-spacing:-.01em}
+.ratio b{font-size:92px;line-height:1;font-weight:900}
+.ratio small{font-size:42px}
+.text{font-size:35px;line-height:1.42;font-weight:700;letter-spacing:-.02em;margin-top:26px}
+.list h2{font-size:78px}
+.list ol{list-style:none;margin:auto 0}
+.list li{padding:26px 0;border-top:3px solid currentColor}
+.list b{display:block;font-size:46px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
+.list li span{display:block;font-size:33px;line-height:1.4;margin-top:8px;letter-spacing:-.02em}
 .btn{align-self:flex-start;background:var(--fg);color:var(--bg);font-size:50px;font-weight:900;letter-spacing:-.02em;padding:24px 44px;margin-top:34px}
 """.replace("FONTS", (ROOT / "fonts").as_uri())
 
@@ -77,16 +91,30 @@ def thumb(r):
     return f'<img src="{photo(r)}">' if r.get("photo") else ""
 
 
+def visual(c, height):
+    """카드 위쪽 그림. 사진(photo)이나 사고 상황 그림(scene). 둘 다 없으면 빈 문자열."""
+    if c.get("photo"):
+        return f'<img class="photo" style="height:{height}px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">'
+    return roads.svg(c["scene"], 1080, height) if c.get("scene") else ""
+
+
 def body(c, i, n):
     right = DATA["date"] if i == 1 else f"{i} / {n}"
     bar = f'<div class="bar"><span>{HANDLE}</span><span>{E(right)}</span></div>'
     has_photo = bool(c.get("photo"))
+    if c["type"] == "case":  # 사고 상황 그림과 과실비율
+        ratio = "".join(f'<div style="background:{color};flex:{share}"><span>{E(who)}</span><b>{share}<small>%</small></b></div>' for who, share, color in c.get("ratio", []))
+        ratio = f'<div class="ratio">{ratio}</div>' if ratio else ""
+        return f'{bar}{visual(c, c.get("height", 640))}<div class="panel case"><h2>{E(c["title"])}</h2>{ratio}<p class="text">{E(c["text"])}</p><p class="src">{E(c["source"])}</p></div>'
+    if c["type"] == "list":  # 글 목록
+        rows = "".join(f"<li><b>{E(a)}</b><span>{E(b)}</span></li>" for a, b in c["rows"])
+        return f'{bar}<div class="panel list"><h2>{E(c["title"])}</h2><ol>{rows}</ol><p class="src">{E(c["source"])}</p></div>'
     if c["type"] == "calendar":
         rows = "".join(f'<div>{thumb(r)}<span><time>{E(r["date"])}</time><p>{E(r["text"])}</p></span></div>' for r in c["rows"])
         return f'{bar}<div class="panel"><h2>{E(c["title"])}</h2><div class="cal">{rows}</div><p class="src">{E(c["source"])}</p></div>'
     if c["type"] == "follow":
-        pic = f'<img class="photo" style="height:600px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">' if has_photo else ""
-        return (f'{bar}{pic}<div class="panel follow{"" if has_photo else " nophoto"}"><h1>{E(c["title"])}</h1><p class="sub">{E(c["sub"])}</p>'
+        pic = visual(c, 600)
+        return (f'{bar}{pic}<div class="panel follow{"" if pic else " nophoto"}"><h1>{E(c["title"])}</h1><p class="sub">{E(c["sub"])}</p>'
                 f'<p class="btn">@ddo_bmw 팔로우</p><p class="src">{E(c["source"])}</p></div>')
     if c["type"] == "spec":
         pic = f'<img class="photo" style="height:300px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">' if has_photo else ""
@@ -95,7 +123,7 @@ def body(c, i, n):
         return (f'{bar}{pic}<div class="panel spec"><h2>{E(c["title"])}</h2><dl>{rows}</dl>'
                 f'<div class="price"><span>가격</span><b>{E(c["price"])}{note}</b></div><p class="src">{E(c["source"])}</p></div>')
     height = 700 if c["type"] == "cover" else 608
-    pic = f'<img class="photo" style="height:{height}px;object-position:{c.get("focus", "50% 50%")}" src="{photo(c)}">' if has_photo else ""
+    pic = visual(c, height)
     if c["type"] == "cover":
         return f'{bar}{pic}<div class="panel"><h1>{E(c["title"])}</h1><p class="sub">{E(c["sub"])}</p><p class="src">{E(c["source"])}</p></div>'
     size = min(176, int(600 / max(len(c["number"]), 1)))
@@ -105,11 +133,15 @@ def body(c, i, n):
 
 
 def follow_card():
-    """모든 게시물의 마지막 장. 표지 색과 사진을 이어받고, 사고 편에는 사진을 넣지 않는다."""
+    """모든 게시물의 마지막 장. 표지 색과 사진을 이어받고, 사고 편에는 사진을 넣지 않는다.
+    문구는 content.json의 "follow": {"title", "sub"}로 바꿀 수 있다."""
     cover = DATA["cards"][0]
     card = {"type": "follow", "bg": cover["bg"], "fg": cover["fg"], "source": "",
             "title": "매일 아침,\n새로운 자동차 소식",
             "sub": "이런 정보가 궁금하다면\n팔로우하고 매일 받아보세요"}
+    card.update({k: v for k, v in DATA.get("follow", {}).items() if k in ("title", "sub")})
+    if cover.get("scene"):
+        card.update(scene=cover["scene"], source=cover["source"])
     if cover.get("photo") and DATA.get("kind") != "accident":
         credit = re.search(r"사진 .*", cover["source"])
         card.update(photo=cover["photo"], focus=cover.get("focus", "50% 50%"), source=credit.group() if credit else cover["source"])
