@@ -1,6 +1,9 @@
 name: publish
 on:
   workflow_dispatch:
+  # 시각이 붙은 폴더(posts/YYYY-MM-DD-HHMM/)를 위한 예약 실행. 한국시간 10~22시 짝수 시 7분
+  schedule:
+    - cron: "7 1,3,5,7,9,11,13 * * *"
   push:
     branches: [main]
     paths: ["posts/**/caption.txt"]

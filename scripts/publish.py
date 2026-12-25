@@ -1,7 +1,12 @@
-"""posts/<오늘 날짜>/ 의 카드를 캐러셀로 발행한다. posted.json이 있으면 건너뛴다."""
+"""오늘(한국시간) 카드를 캐러셀로 발행한다. posted.json이 있는 폴더는 건너뛴다.
+
+posts/YYYY-MM-DD/       매일 아침 편. 푸시하면 바로 발행한다
+posts/YYYY-MM-DD-HHMM/  추가 편. 그 시각이 되기 전에는 발행하지 않는다
+"""
 import csv
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -32,12 +37,13 @@ def publish(folder, base, uid, raw):
     caption = (folder / "caption.txt").read_text(encoding="utf-8").strip()
     parent = call(base, f"{uid}/media", media_type="CAROUSEL", children=",".join(children), caption=caption)["id"]
     wait(base, parent)
-    posted = {"id": call(base, f"{uid}/media_publish", creation_id=parent)["id"]}
+    try:
+        posted = {"id": call(base, f"{uid}/media_publish", creation_id=parent)["id"]}
+    except Exception as e:  # 실제로는 올라갔을 수 있어, 사람이 확인할 때까지 다시 시도하지 않는다
+        (folder / "hold.txt").write_text("인스타그램에 올라갔는지 확인한 뒤, 올라가지 않았으면 이 파일을 지우고 다시 실행하세요.\n", encoding="utf-8")
+        raise ApiError(f"발행 요청의 결과를 확인하지 못했습니다: {e}") from None
     done = folder / "posted.json"
     done.write_text(json.dumps(posted))  # 중복 발행을 막기 위해 가장 먼저 기록한다
-    if os.environ.get("GITHUB_OUTPUT"):  # 텔레그램 알림이 이번 실행의 발행을 알아보는 값
-        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-            f.write(f"folder={folder.as_posix()}\n")
     try:
         posted["permalink"] = call(base, f"{posted['id']}?fields=permalink")["permalink"]
         done.write_text(json.dumps(posted))
@@ -60,22 +66,49 @@ def write_history():
         w.writerows(rows)
 
 
+def due_folders(now, scheduled):
+    """지금 발행할 폴더. 예약 실행에서는 시각이 붙은 폴더만 본다."""
+    day = now.date().isoformat()
+    due = []
+    for folder in sorted(Path("posts").glob(f"{day}*")):
+        slot = re.fullmatch(re.escape(day) + r"(?:-([0-2]\d[0-5]\d))?", folder.name)
+        if not slot or not (folder / "caption.txt").exists():
+            continue
+        if (folder / "posted.json").exists():
+            print(f"{folder}: 이미 발행했습니다.")
+        elif (folder / "hold.txt").exists():
+            print(f"{folder}: 확인이 필요해 멈춰 있습니다 (hold.txt).")
+        elif slot[1] and now.strftime("%H%M") < slot[1]:
+            print(f"{folder}: 아직 발행 시각이 아닙니다.")
+        elif slot[1] or not scheduled:
+            due.append(folder)
+    return due
+
+
 def main():
-    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()  # 한국시간
-    folder = Path("posts") / today
-    if not (folder / "caption.txt").exists():
-        print(f"{folder}: 발행할 카드가 없습니다.")
-        return
-    if (folder / "posted.json").exists():
-        print(f"{folder}: 이미 발행했습니다.")
+    now = datetime.now(timezone(timedelta(hours=9)))  # 한국시간
+    due = due_folders(now, os.environ.get("GITHUB_EVENT_NAME") == "schedule")
+    if not due:
+        print("지금 발행할 카드가 없습니다.")
         return
     base, uid = find_account()
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    try:
-        publish(folder, base, uid, f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{sha}")
-    except ApiError as e:
-        sys.exit(str(e))
-    write_history()
+    raw = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{sha}"
+    posted, errors = [], []
+    for folder in due:  # 한 편이 실패해도 나머지는 발행한다
+        try:
+            publish(folder, base, uid, raw)
+        except (ApiError, OSError, KeyError, SystemExit) as e:
+            errors.append(f"{folder}: {e}")
+        if (folder / "posted.json").exists():
+            posted.append(folder.as_posix())
+    if posted:
+        if os.environ.get("GITHUB_OUTPUT"):  # 텔레그램 알림이 이번 실행의 발행을 알아보는 값
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write(f"folder={' '.join(posted)}\n")
+        write_history()
+    if errors:
+        sys.exit("\n".join(errors))
 
 
 if __name__ == "__main__":

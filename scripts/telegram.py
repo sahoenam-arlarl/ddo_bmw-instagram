@@ -42,18 +42,20 @@ def send(text):
 
 def result_text():
     """이번 실행에서 발행도 실패도 없었으면 None."""
-    folder = os.environ.get("POSTED_FOLDER", "")
+    folders = os.environ.get("POSTED_FOLDER", "").split()
     failed = os.environ.get("JOB_STATUS") != "success"
     run = os.environ.get("RUN_URL", "")
-    if folder:
+    parts = []
+    for folder in folders:
         posted = json.loads(Path(folder, "posted.json").read_text())
         topic = json.loads(Path(folder, "content.json").read_text(encoding="utf-8")).get("topic", "")
         link = posted.get("permalink", "게시물 주소는 확인하지 못했습니다. 인스타그램에서 확인해 주세요.")
-        text = f"[또비] ✅ 카드뉴스 발행 완료\n{Path(folder).name} · {topic}\n{link}"
-        return text + (f"\n\n⚠️ 발행 뒤 기록 저장에 실패했습니다.\n{run}" if failed else "")
-    if failed:
-        return f"[또비] ❌ 카드뉴스 발행 실패\n실행 기록에서 원인을 확인해 주세요.\n{run}"
-    return None
+        parts.append(f"[또비] ✅ 카드뉴스 발행 완료\n{Path(folder).name} · {topic}\n{link}")
+    if failed and parts:
+        parts.append(f"⚠️ 일부 카드의 발행이나 기록 저장에 실패했습니다.\n{run}")
+    elif failed:
+        parts.append(f"[또비] ❌ 카드뉴스 발행 실패\n실행 기록에서 원인을 확인해 주세요.\n{run}")
+    return "\n\n".join(parts) or None
 
 
 def main():
