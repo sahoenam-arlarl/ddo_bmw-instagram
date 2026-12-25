@@ -10,6 +10,9 @@
 2. Actions > check-token > Run workflow로 연결을 확인합니다. 아무것도 발행하지 않습니다.
 3. 토큰은 있는데 계정을 못 찾으면 같은 화면의 Variables에 `IG_USER_ID`(인스타그램 계정 ID)를 넣습니다.
 
+## 텔레그램 알림
+발행이 끝나면 publish 워크플로가 결과와 게시물 주소를, 실패하면 실행 기록 주소를 텔레그램으로 보냅니다. 시크릿 `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`를 쓰고, 1:1 채팅에만 보냅니다. 알림이 실패해도 인스타그램 발행에는 영향이 없습니다. Actions > check-telegram > Run workflow로 시험할 수 있으며, 인스타그램에는 아무것도 올리지 않습니다.
+
 ## 토큰 갱신
 현재 토큰은 만료일을 자동으로 조회할 수 없습니다. 만료되면 발행이 멈추고 publish 실행이 실패로 표시되니, 토큰을 새로 만들어 `DDO_BMW_IG_ACCESS_TOKEN` 값을 바꾸고 check-token을 다시 실행합니다.
 
