@@ -49,10 +49,10 @@ def result_text():
         posted = json.loads(Path(folder, "posted.json").read_text())
         topic = json.loads(Path(folder, "content.json").read_text(encoding="utf-8")).get("topic", "")
         link = posted.get("permalink", "게시물 주소는 확인하지 못했습니다. 인스타그램에서 확인해 주세요.")
-        text = f"✅ 또비 카드뉴스 발행 완료\n{Path(folder).name} · {topic}\n{link}"
+        text = f"[또비] ✅ 카드뉴스 발행 완료\n{Path(folder).name} · {topic}\n{link}"
         return text + (f"\n\n⚠️ 발행 뒤 기록 저장에 실패했습니다.\n{run}" if failed else "")
     if failed:
-        return f"❌ 또비 카드뉴스 발행 실패\n실행 기록에서 원인을 확인해 주세요.\n{run}"
+        return f"[또비] ❌ 카드뉴스 발행 실패\n실행 기록에서 원인을 확인해 주세요.\n{run}"
     return None
 
 
@@ -62,7 +62,7 @@ def main():
     if sys.argv[1:] == ["check"]:
         call("getMe")
         print("봇 토큰 정상")
-        send("또비 카드뉴스 텔레그램 연결 시험입니다.\n앞으로 매일 발행 결과와 인스타그램 링크를 여기로 보내드려요.")
+        send("[또비] 텔레그램 연결 시험입니다.\n앞으로 매일 발행 결과와 인스타그램 링크를 여기로 보내드려요.")
     elif sys.argv[1:] == ["result"]:
         text = result_text()
         if text:
