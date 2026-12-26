@@ -68,12 +68,15 @@ def check():
 
 
 def main():
+    if not youtube.ready():  # 릴스와 쇼츠는 함께 올린다
+        print("유튜브가 아직 연결되지 않아 영상을 올리지 않습니다.")
+        return
     folder = Path("posts") / datetime.now(timezone(timedelta(hours=9))).date().isoformat()
     if not (folder / "posted.json").exists():
         sys.exit(f"{folder}: 아침 편이 발행되지 않아 영상을 만들지 않습니다.")
     record = folder / "video.json"
     done = json.loads(record.read_text()) if record.exists() else {}
-    todo = [name for name in ("instagram", "youtube") if name not in done and (name == "instagram" or youtube.ready())]
+    todo = [name for name in ("instagram", "youtube") if name not in done]
     if not todo:
         print("이미 발행했습니다.")
         return

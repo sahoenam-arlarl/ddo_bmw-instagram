@@ -46,7 +46,8 @@
 - 차를 움직인 장면에는 "사진으로 만든 연출 영상"이 자동으로 표시됩니다. 지우지 않습니다.
 - 사고, 법률, 판매 순위 편은 영상으로 만들지 않습니다.
 - 배경음악 `assets/bgm.m4a`는 `scripts/bgm.py`로 직접 만든 곡입니다. 다른 음원으로 바꿀 때는 상업적 이용이 허용된 것만 씁니다.
-- 유튜브는 시크릿 `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`이 모두 있을 때만 올립니다.
+- 릴스와 쇼츠는 함께 올립니다. 시크릿 `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`이 모두 있어야 시작하며, 그 전에는 릴스도 올리지 않습니다. 유튜브는 @ddobmw 채널에만 올립니다.
+- 한 곳이 실패해도 다른 곳에는 올리고 텔레그램으로 알립니다. 같은 날 video 워크플로를 다시 실행하면 실패한 곳에만 올립니다.
 - 발행 없이 시험하려면 Actions > check-token > Run workflow에서 영상 확인을 켭니다.
 
 ## 해외 경매
