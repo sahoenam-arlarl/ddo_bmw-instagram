@@ -38,6 +38,17 @@
 3. **국내 자동차 사고** (`accident`): 아래 기준을 모두 지킬 수 있을 때만.
 4. **자동차 정보** (`info`): 비슷한 차 비교, 신차 일정, 가격대별 추천, BMW 모델 이야기, 전기차 상식 등. 발행이 비지 않게 하는 마지막 단계입니다.
 
+## 릴스·쇼츠 영상
+매일 저녁 7시 20분쯤 video 워크플로가 그날 아침 편(`posts/<날짜>/`)을 세로 영상으로 만들어 릴스와 유튜브 쇼츠에 올리고, 결과를 `video.json`에 적습니다. 아침 편을 만들 때 아래 두 가지를 함께 준비하면 차가 달리는 장면이 들어갑니다. 준비하지 않은 사진은 천천히 확대되기만 합니다.
+1. **차 오려내기:** `npm install --no-save @imgly/background-removal-node@1.4.5`를 한 번 실행한 뒤 `node scripts/cutout.mjs posts/<날짜>/photos/*.jpg`로 `<사진이름>.mask.png`를 만듭니다. 먼지나 다른 물체가 차와 함께 오려진 사진의 mask는 지웁니다.
+2. **방향과 바퀴 위치:** `content.json`의 `drive`에 적습니다. 형식은 `scripts/drive.py` 맨 위에, 본보기는 `posts/2026-12-27/`에 있습니다. 바퀴는 원본 사진을 확대해 픽셀로 잽니다. 옆이나 비스듬히 찍힌 차에만 쓰고, 정면이나 뒷모습 사진에는 쓰지 않습니다.
+3. `python3 scripts/reel.py posts/<날짜> /tmp/reel.mp4`로 만들어 바퀴와 차 테두리가 자연스러운지 몇 장면을 눈으로 확인합니다. 어색하면 그 사진을 `drive`에서 뺍니다. 영상 파일은 저장소에 올리지 않습니다.
+- 차를 움직인 장면에는 "사진으로 만든 연출 영상"이 자동으로 표시됩니다. 지우지 않습니다.
+- 사고, 법률, 판매 순위 편은 영상으로 만들지 않습니다.
+- 배경음악 `assets/bgm.m4a`는 `scripts/bgm.py`로 직접 만든 곡입니다. 다른 음원으로 바꿀 때는 상업적 이용이 허용된 것만 씁니다.
+- 유튜브는 시크릿 `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`이 모두 있을 때만 올립니다.
+- 발행 없이 시험하려면 Actions > check-token > Run workflow에서 영상 확인을 켭니다.
+
 ## 해외 경매
 - **내용이 읽히는 곳:** Collecting Cars(collectingcars.com, 목록과 차별 상세, 현재 입찰가), RM Sotheby's 차별 상세 페이지(추정가), Gooding(goodingco.com, 출품 차 목록), classic-car-auctions.info(경매 결과 기사).
 - **2026-12-24에 읽지 못한 곳:** Bring a Trailer, Cars & Bids, Bonhams, Mecum 출품 목록, RM Sotheby's 전체 목록. 검색 결과 요약만 보고 쓰지 않습니다.

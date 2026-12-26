@@ -3,6 +3,11 @@
  "date": "2026. 12. 27",
  "kind": "news",
  "topic": "신형 스카이라인, 렉스턴 PHEV 등 신차 3대",
+ "drive": {
+  "nissan-skyline.jpg": {"to": "left", "wheels": [[408, 298, 28, 52], [638, 277, 15.5, 38]]},
+  "nissan-skyline-white.jpg": {"to": "left", "wheels": [[405, 301, 28, 55], [638, 279, 15.5, 39]]},
+  "nissan-patrol.jpg": {"to": "right", "wheels": [[375, 378, 21, 44], [227, 359, 12, 31]]}
+ },
  "cards": [
   {
    "type": "cover",

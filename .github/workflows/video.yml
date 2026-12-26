@@ -1,0 +1,42 @@
+name: video
+on:
+  workflow_dispatch:
+  # 한국시간 저녁 7시 20분. 그날 아침 편을 영상으로 올린다
+  schedule:
+    - cron: "20 10 * * *"
+permissions:
+  contents: write
+concurrency: video
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-pil python3-numpy
+      - id: video
+        run: /usr/bin/python3 scripts/publish_video.py
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.DDO_BMW_IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: 발행 기록 저장
+        if: always()
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add posts
+          git diff --cached --quiet || (git commit -m "Record published video" && git pull --rebase && git push)
+      - name: 텔레그램 알림
+        if: always()
+        continue-on-error: true
+        run: python3 scripts/telegram.py video
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          POSTED_FOLDER: ${{ steps.video.outputs.folder }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

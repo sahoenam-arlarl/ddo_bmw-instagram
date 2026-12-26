@@ -2,6 +2,7 @@
 
 python3 scripts/telegram.py check   연결 확인. 1:1 채팅이면 시험 메시지를 보낸다
 python3 scripts/telegram.py result  publish 워크플로의 결과를 알린다
+python3 scripts/telegram.py video   video 워크플로의 결과를 알린다
 """
 import json
 import os
@@ -58,6 +59,19 @@ def result_text():
     return "\n\n".join(parts) or None
 
 
+def video_text():
+    folder = os.environ.get("POSTED_FOLDER", "")
+    parts = []
+    if folder:
+        video = json.loads(Path(folder, "video.json").read_text())
+        topic = json.loads(Path(folder, "content.json").read_text(encoding="utf-8")).get("topic", "")
+        links = [f"{name}: {video[key]['url']}" for key, name in (("instagram", "릴스"), ("youtube", "쇼츠")) if video.get(key, {}).get("url")]
+        parts.append(f"[또비] ✅ 영상 발행 완료\n{Path(folder).name} · {topic}\n" + "\n".join(links))
+    if os.environ.get("JOB_STATUS") != "success":
+        parts.append(f"[또비] ❌ 영상 발행 중 실패한 단계가 있습니다.\n실행 기록에서 원인을 확인해 주세요.\n{os.environ.get('RUN_URL', '')}")
+    return "\n\n".join(parts) or None
+
+
 def main():
     if not TOKEN or not CHAT:
         sys.exit("TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 시크릿이 비어 있습니다.")
@@ -65,8 +79,8 @@ def main():
         call("getMe")
         print("봇 토큰 정상")
         send("[또비] 텔레그램 연결 시험입니다.\n앞으로 매일 발행 결과와 인스타그램 링크를 여기로 보내드려요.")
-    elif sys.argv[1:] == ["result"]:
-        text = result_text()
+    elif sys.argv[1:] in (["result"], ["video"]):
+        text = result_text() if sys.argv[1] == "result" else video_text()
         if text:
             send(text)
         else:

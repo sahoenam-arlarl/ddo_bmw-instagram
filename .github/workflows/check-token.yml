@@ -1,6 +1,11 @@
 name: check-token
 on:
   workflow_dispatch:
+    inputs:
+      video:
+        description: 영상도 만들어 인스타그램이 받는지 확인 (발행하지 않음)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -12,3 +17,13 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.DDO_BMW_IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
+      - if: inputs.video
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-pil python3-numpy
+          /usr/bin/python3 scripts/publish_video.py --check
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.DDO_BMW_IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
