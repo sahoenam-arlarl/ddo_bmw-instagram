@@ -5,6 +5,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+HANDLE = "@ddobmw"  # 이 채널이 아니면 올리지 않는다
 KEYS = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")
 
 
@@ -33,9 +34,19 @@ def access_token():
         return json.load(res)["access_token"]
 
 
+def connect():
+    """접근 토큰을 돌려준다. 연결된 채널이 HANDLE이 아니면 멈춘다."""
+    token = access_token()
+    with request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", headers={"Authorization": f"Bearer {token}"}, method="GET") as res:
+        found = [c["snippet"].get("customUrl", "").lower() for c in json.load(res).get("items", [])]
+    if HANDLE not in found:
+        raise YouTubeError(f"연결된 채널이 {HANDLE}이 아닙니다. 보이는 채널: {found or '없음'}")
+    return token
+
+
 def upload(path, title, description, tags, altered):
     """공개로 올리고 쇼츠 주소를 돌려준다. altered: 사진을 움직여 만든 장면이 있으면 True (유튜브의 변경된 콘텐츠 표시)"""
-    auth = {"Authorization": f"Bearer {access_token()}"}
+    auth = {"Authorization": f"Bearer {connect()}"}
     meta = {"snippet": {"title": title[:100], "description": description, "tags": tags, "categoryId": "2", "defaultLanguage": "ko"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": altered}}
     size = path.stat().st_size

@@ -60,7 +60,11 @@ def check():
         base, uid = find_account()
         reel_container(base, uid, video, "연결 시험")
     print("인스타그램이 영상을 받아들였습니다. 발행은 하지 않았습니다.")
-    print("유튜브:", "토큰 정상" if youtube.ready() and youtube.access_token() else "아직 연결 전입니다.")
+    if youtube.ready():
+        youtube.connect()
+        print(f"유튜브: {youtube.HANDLE} 채널 연결 정상")
+    else:
+        print("유튜브: 아직 연결 전입니다.")
 
 
 def main():
