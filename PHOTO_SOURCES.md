@@ -29,7 +29,7 @@
 | 미쓰비시 | media.mitsubishicars.com |
 | 포드 | www.fromtheroad.ford.com |
 | GM(쉐보레, 캐딜락, GMC) | news.gm.com |
-| 테슬라 | digitalassets.tesla.com |
+| 테슬라 | digitalassets.tesla.com, digitalassets-shop.tesla.com(액세서리) |
 | BYD | www.byd.com |
 | 지리 | global.geely.com |
 | 샤오펑 | s-cdn.xpeng.com |

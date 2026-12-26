@@ -1,0 +1,130 @@
+{
+ "name": "또비 ddo_bmw",
+ "date": "2026. 12. 26",
+ "kind": "tesla",
+ "topic": "FSD v15.2 탭 주차 등 테슬라 소식 4가지",
+ "follow": {
+  "title": "테슬라 새 소식,\n나올 때마다",
+  "sub": "할인, 업데이트, 새 프로그램이 궁금하다면\n팔로우하고 받아보세요"
+ },
+ "cards": [
+  {
+   "type": "cover",
+   "bg": "#D7263D",
+   "fg": "#FFFFFF",
+   "photo": "model-y-road.jpg",
+   "focus": "50% 70%",
+   "title": "테슬라,\n빈칸 톡 누르면 주차",
+   "sub": "FSD v15.2 새 기능부터 독일 월 99유로 구독까지\n이번 주 테슬라 소식 4가지",
+   "source": "사진 Tesla"
+  },
+  {
+   "type": "car",
+   "bg": "#BFD7EA",
+   "fg": "#0B2239",
+   "photo": "model-y-desert.jpg",
+   "focus": "50% 65%",
+   "short": "FSD v15.2 탭 주차",
+   "title": "FSD v15.2, 화면에서\n주차 자리를 고른다",
+   "number": "15.2",
+   "unit": "버전",
+   "caption": "테슬라 12월 24일 예고,\n\"곧 배포\"",
+   "facts": [
+    [
+     "방법",
+     "화면 속 자리를 누르면 이동"
+    ],
+    [
+     "주차",
+     "전면·후면 방향 선택"
+    ],
+    [
+     "지역",
+     "v15는 현재 북미, HW4 차량"
+    ]
+   ],
+   "source": "출처 Tesla(X), Not a Tesla App · 사진 Tesla (자료 사진)"
+  },
+  {
+   "type": "car",
+   "bg": "#D9D3C7",
+   "fg": "#1C1A17",
+   "photo": "cargo-box.jpg",
+   "focus": "50% 55%",
+   "short": "모델 Y 에어로 카고 박스",
+   "title": "모델 Y 전용\n에어로 카고 박스 출시",
+   "number": "370",
+   "unit": "리터",
+   "caption": "지붕에 얹는 방수 적재함,\n최대 50kg",
+   "facts": [
+    [
+     "가격",
+     "미국 1,250달러"
+    ],
+    [
+     "추가",
+     "배송비 250달러, 루프랙 별도"
+    ],
+    [
+     "호환",
+     "모델 Y, 모델 Y L"
+    ]
+   ],
+   "source": "미국 판매 기준, 다른 나라 출시는 미발표 · 출처·사진 Tesla Shop"
+  },
+  {
+   "type": "car",
+   "bg": "#14342B",
+   "fg": "#FFFFFF",
+   "photo": "model-3-blue.jpg",
+   "focus": "50% 65%",
+   "short": "독일 감독형 FSD",
+   "title": "독일도 감독형 FSD 승인,\n월 99유로 구독",
+   "number": "99",
+   "unit": "유로/월",
+   "caption": "부가세 포함,\n연간 1,188유로",
+   "facts": [
+    [
+     "승인",
+     "12월 22일, 배포 시작"
+    ],
+    [
+     "대상",
+     "HW4 차량만"
+    ],
+    [
+     "주의",
+     "운전자가 계속 전방 주시"
+    ]
+   ],
+   "source": "출처 Not a Tesla App, Tesla Newswire · 사진 Tesla (자료 사진)"
+  },
+  {
+   "type": "car",
+   "bg": "#F2B632",
+   "fg": "#1B1500",
+   "photo": "model-3-pair.jpg",
+   "focus": "50% 60%",
+   "short": "유럽 모델 3·Y V2L",
+   "title": "유럽 모델 3·모델 Y,\n차에서 전기를 꺼내 쓴다",
+   "number": "3.7",
+   "unit": "kW",
+   "caption": "캠핑용품, 공구, 조명에\n전원 공급 (V2L)",
+   "facts": [
+    [
+     "판매",
+     "1월 유럽에서 어댑터 판매"
+    ],
+    [
+     "대상",
+     "2026년 말 이후 생산 차량"
+    ],
+    [
+     "가격",
+     "어댑터 독일 115유로"
+    ]
+   ],
+   "source": "영국·아일랜드는 3kW · 출처 Not a Tesla App, electrive · 사진 Tesla (자료 사진)"
+  }
+ ]
+}
