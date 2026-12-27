@@ -39,6 +39,8 @@ for start in range(0, len(table), 10):
                   "title": f"{spec['title']} {start + 1}~{start + len(part)}위",
                   "period": spec["period"], "rows": part, "source": spec["source"]})
 content = {"name": "또비 ddo_bmw", "date": spec["date"], "kind": "ranking", "topic": spec["topic"], "cards": cards}
+if spec.get("drive"):  # 영상에서 차를 달리게 하는 정보. scripts/drive.py 참고
+    content["drive"] = spec["drive"]
 (out / "content.json").write_text(json.dumps(content, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 for row in table:
     print(*row, sep="\t")
