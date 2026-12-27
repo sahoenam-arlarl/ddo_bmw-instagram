@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -34,9 +35,21 @@ def reel_container(base, uid, video, caption):
     return made["id"]
 
 
+def upload_reel(base, uid, video, caption):
+    """인스타그램이 영상을 가끔 처리하지 못해 세 번까지 올린다. 발행 전이라 겹쳐 올라가지 않는다."""
+    for pause in (30, 60, None):
+        try:
+            return reel_container(base, uid, video, caption)
+        except (ApiError, OSError, SystemExit) as e:
+            if pause is None:
+                raise
+            print(f"인스타그램 영상 올리기 실패, {pause}초 뒤 다시 시도: {e}")
+            time.sleep(pause)
+
+
 def to_instagram(video, caption, save):
     base, uid = find_account()
-    container = reel_container(base, uid, video, caption)
+    container = upload_reel(base, uid, video, caption)
     save({"unknown": "발행 요청을 보냈으나 결과를 확인하지 못했습니다. 인스타그램을 확인하고, 올라가지 않았으면 이 항목을 지우세요."})
     posted = {"id": call(base, f"{uid}/media_publish", creation_id=container)["id"]}
     save(posted)
