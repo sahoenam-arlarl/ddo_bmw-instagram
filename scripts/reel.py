@@ -3,7 +3,7 @@
 카드뉴스의 content.json과 photos/로 1080x1920 세로 영상을 만든다. (Chrome, Pillow, numpy, ffmpeg 필요)
 차가 움직이는 장면은 drive.py 맨 위의 두 가지가 있을 때만 들어간다.
 
-표지(cover), 소식(car), 제원(spec), 글 목록(list)을 장면으로 쓰고 팔로우 안내로 끝낸다.
+표지(cover), 소식(car), 제원(spec), 글 목록(list), 사고 그림(case), 순위(rank)를 장면으로 쓰고 팔로우 안내로 끝낸다.
 릴스와 쇼츠의 버튼과 설명이 덮는 아래쪽과 오른쪽에는 글을 두지 않는다."""
 import html
 import json
@@ -17,6 +17,7 @@ from pathlib import Path
 
 from PIL import Image
 
+import roads
 from drive import Drive
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,8 +25,8 @@ CHROME = shutil.which("google-chrome") or shutil.which("chromium") or "/opt/pw-b
 HANDLE = "또비 @ddo_bmw"
 W, H, FPS = 1080, 1920, 30
 PHOTO_TOP = 230
-SECONDS = {"cover": 3.0, "car": 3.8, "spec": 5.0, "list": 5.0, "follow": 3.2}
-PHOTO_HEIGHT = {"cover": 760, "car": 760, "spec": 440, "follow": 700}
+SECONDS = {"cover": 3.0, "car": 3.8, "spec": 5.0, "list": 5.5, "case": 6.5, "rank": 8.0, "follow": 3.2}
+PHOTO_HEIGHT = {"cover": 760, "car": 760, "spec": 440, "case": 620, "follow": 700}
 SLIDE = .3  # 다음 장면이 올라오는 시간(초)
 
 CSS = """
@@ -49,6 +50,15 @@ h2{font-size:80px;line-height:1.16;font-weight:900;letter-spacing:-.04em}
 .row span{width:270px;flex:none;font-weight:500}
 .item{padding:24px 0;border-top:3px solid currentColor;font-size:50px;line-height:1.28;font-weight:900}
 .item span{display:block;font-size:36px;line-height:1.4;font-weight:500;margin-top:8px}
+.ratio{display:flex;color:#fff;font-weight:900}
+.ratio div{padding:12px 22px 14px;min-width:215px;white-space:nowrap;font-size:32px}
+.ratio b{display:block;font-size:84px;line-height:1;letter-spacing:-.03em}
+.per{font-size:32px}
+.rank{display:flex;align-items:center;border-top:2px solid currentColor;padding-top:14px;font-size:46px;letter-spacing:-.03em;white-space:nowrap}
+.rank i{font-style:normal;font-weight:900;width:80px;flex:none}
+.rank small{font-size:26px;font-weight:500;margin-left:10px;letter-spacing:0}
+.rank b{margin-left:auto;font-weight:900}
+.rank em{font-style:normal;font-size:28px;width:165px;flex:none;text-align:right}
 .price{background:var(--fg);color:var(--bg);padding:24px 30px;font-size:62px;line-height:1.15;font-weight:900;letter-spacing:-.03em}
 .price span{font-size:32px;display:block;font-weight:700;letter-spacing:0;margin-top:8px;line-height:1.35}
 .btn{align-self:flex-start;background:var(--fg);color:var(--bg);font-size:56px;font-weight:900;padding:26px 48px}
@@ -75,7 +85,7 @@ def layers(c, photo):
     """장면에 차례로 나타나는 글 묶음. 위에서부터 [HTML, 나타나는 시각(초)]."""
     kind = c["type"]
     top = PHOTO_TOP + PHOTO_HEIGHT[kind] + 46 if photo else 300
-    src = [(block(1570, 60, f'<p class="src">{E(c["source"])}</p>'), 0)] if c.get("source") else []
+    src = [(block(1560, 90, f'<p class="src">{E(c["source"])}</p>'), 0)] if c.get("source") else []
     if kind == "cover":
         return [(block(top, 290, f'<h1>{E(c["title"])}</h1>'), 0), (block(top + 310, 180, f'<p class="sub">{E(c["sub"])}</p>'), .35)] + src
     if kind == "car":
@@ -99,6 +109,21 @@ def layers(c, photo):
         for i, (a, b) in enumerate(rows):
             made.append((block(560 + i * step, step, f'<div class="item">{E(a)}<span>{E(b)}</span></div>'), .3 + i * .2))
         return made + src
+    if kind == "case":
+        made = [(block(top, 160, f'<h2 style="font-size:66px">{E(c["title"])}</h2>'), .1)]
+        below = top + 180
+        if c.get("ratio"):
+            bars = "".join(f'<div style="background:{color};flex:{share}">{E(who)}<b>{share}%</b></div>' for who, share, color in c["ratio"])
+            made.append((block(below, 160, f'<div class="ratio">{bars}</div>'), .6))
+            below += 185
+        return made + [(block(below, 1540 - below, f'<p style="font-size:42px;line-height:1.42">{E(c["text"])}</p>'), 1.0)] + src
+    if kind == "rank":  # 아래 순위부터 차례로 나와 마지막에 가장 높은 순위가 보인다
+        made = [(block(280, 90, f'<h2 style="font-size:72px">{E(c["title"])}</h2>'), .1), (block(385, 50, f'<p class="per">{E(c["period"])}</p>'), .1)]
+        step = 1080 // max(len(c["rows"]), 8)
+        for i, (no, name, sub, val, dif) in enumerate(c["rows"]):
+            row = f'<div class="rank"><i>{E(no)}</i><span>{E(name)}<small>{E(sub)}</small></span><b>{E(val)}</b>{f"<em>{E(dif)}</em>" if dif else ""}</div>'
+            made.append((block(460 + i * step, step - 6, row), .5 + (len(c["rows"]) - 1 - i) * .32))
+        return made + src
     return [(block(top, 240, f'<h1 style="font-size:104px">{E(c["title"])}</h1>'), .1),
             (block(top + 262, 150, f'<p class="sub">{E(c["sub"])}</p>'), .35),
             (block(top + 430, 130, '<p class="btn">@ddo_bmw 팔로우</p>'), .6)] + src
@@ -106,9 +131,9 @@ def layers(c, photo):
 
 def storyboard(data):
     """영상에 쓸 장면. 영상으로 만들지 않는 편이면 빈 목록."""
-    if data.get("kind") in ("accident", "law", "ranking"):
+    if data.get("kind") == "accident":
         return []
-    scenes = [c for c in data["cards"] if c["type"] in ("cover", "car", "spec", "list")]
+    scenes = [c for c in data["cards"] if c["type"] in ("cover", "car", "spec", "list", "case", "rank")]
     if len(scenes) < 2 or scenes[0]["type"] != "cover":
         return []
     cover = scenes[0]
@@ -119,6 +144,20 @@ def storyboard(data):
     if cover.get("photo"):
         follow.update(photo=cover["photo"], focus=cover.get("focus", "50% 50%"))
     return scenes + [follow]
+
+
+def draw_scene(card, height, tmp):
+    """사고 상황 그림을 사진처럼 쓸 수 있는 이미지로 만든다. 카드에서 보이던 범위가 잘리지 않게 필요하면 넓힌다."""
+    x, y, wide = card["scene"].get("view", [-540, -320, 1080])
+    shown = wide * (700 if card["type"] == "cover" else card.get("height", 640)) / W
+    full = max(wide, shown * W / height * 1.1)  # 1.1은 확대할 때 잘리는 만큼
+    scene = {**card["scene"], "view": [x - (full - wide) / 2, y - (full * height / W - shown) / 2, full]}
+    page, png = tmp / "s.html", tmp / "s.png"
+    w, h = round(W * 1.12), round(height * 1.12)
+    page.write_text(f'<!doctype html><meta charset="utf-8"><style>{CSS}body{{width:{w}px}}svg{{display:block;width:{w}px}}</style>{roads.svg(scene, w, h)}', encoding="utf-8")
+    subprocess.run([CHROME, "--headless", "--no-sandbox", "--hide-scrollbars", "--allow-file-access-from-files", f"--window-size={w},{h}",
+                    "--virtual-time-budget=2000", f"--screenshot={png}", page.as_uri()], check=True, stderr=subprocess.DEVNULL)
+    return Image.open(png).convert("RGB")
 
 
 def shoot(sections, colors, tmp):
@@ -170,6 +209,9 @@ class Scene:
                 self.drive = Drive(photo, Image.open(mask), spec, box, (W, self.height), .35 if index == 0 else .9, card["type"] != "follow")
             else:  # 확대 여유를 둔 크기로 잘라 둔다
                 self.photo = photo.resize((round(W * 1.12), round(self.height * 1.12)), Image.LANCZOS, box=box)
+        elif card.get("scene"):
+            self.height = PHOTO_HEIGHT[card["type"]]
+            self.photo = draw_scene(card, self.height, tmp)
         if self.drive:
             card = {**card, "source": f'{card.get("source", "")} · 사진으로 만든 연출 영상'.strip(" ·")}
         parts = layers(card, self.photo or self.drive)

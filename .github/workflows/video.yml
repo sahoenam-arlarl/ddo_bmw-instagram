@@ -1,9 +1,10 @@
 name: video
 on:
   workflow_dispatch:
-  # 한국시간 저녁 7시 20분. 그날 아침 편을 영상으로 올린다
-  schedule:
-    - cron: "20 10 * * *"
+  # 카드 발행이 끝날 때마다 그날 카드 가운데 영상이 없는 편을 올린다. 실패한 편은 다음 실행이 다시 시도한다
+  workflow_run:
+    workflows: [publish]
+    types: [completed]
 permissions:
   contents: write
 concurrency: video

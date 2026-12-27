@@ -60,9 +60,8 @@ def result_text():
 
 
 def video_text():
-    folder = os.environ.get("POSTED_FOLDER", "")
     parts = []
-    if folder:
+    for folder in os.environ.get("POSTED_FOLDER", "").split():
         video = json.loads(Path(folder, "video.json").read_text())
         topic = json.loads(Path(folder, "content.json").read_text(encoding="utf-8")).get("topic", "")
         links = [f"{name}: {video[key]['url']}" for key, name in (("instagram", "릴스"), ("youtube", "쇼츠")) if video.get(key, {}).get("url")]
