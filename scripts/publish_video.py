@@ -1,11 +1,12 @@
-"""오늘(한국시간) 아침 편을 세로 영상으로 만들어 릴스와 쇼츠에 올린다.
+"""오늘(한국시간) 발행된 카드뉴스를 모두 세로 영상으로 만들어 릴스와 쇼츠에 올린다.
 
-python3 scripts/publish_video.py          발행. 결과를 posts/<날짜>/video.json에 적고, 이미 올린 곳은 건너뛴다
+python3 scripts/publish_video.py          발행. 결과를 각 폴더의 video.json에 적고, 이미 올린 곳은 건너뛴다
 python3 scripts/publish_video.py --check  가장 최근 편으로 영상을 만들어 인스타그램이 받아들이는지만 본다. 발행하지 않는다
 """
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import urllib.error
@@ -16,7 +17,7 @@ from pathlib import Path
 import youtube
 from ig import TOKEN, ApiError, call, find_account
 from publish import wait
-from reel import render
+from reel import render, storyboard
 
 
 def reel_container(base, uid, video, caption):
@@ -48,7 +49,13 @@ def to_instagram(video, caption, save):
 def to_youtube(video, caption, spec, save):
     tags = re.findall(r"#(\S+)", caption)
     title = spec["cards"][0]["title"].replace("\n", " ")
-    save(youtube.upload(video, f"{title} #Shorts", caption, tags, bool(spec.get("drive"))))
+    moving = any(card.get("photo") in spec.get("drive", {}) for card in spec["cards"])
+    save({"unknown": "올리는 중 멈췄습니다. 유튜브를 확인하고, 올라가지 않았으면 이 항목을 지우세요."})
+    try:
+        save(youtube.upload(video, f"{title} #Shorts", caption, tags, moving))
+    except youtube.YouTubeError:  # 유튜브가 거절한 것이 확실하니 다음에 다시 올린다
+        save(None)
+        raise
 
 
 def check():
@@ -67,30 +74,25 @@ def check():
         print("유튜브: 아직 연결 전입니다.")
 
 
-def main():
-    if not youtube.ready():  # 릴스와 쇼츠는 함께 올린다
-        print("유튜브가 아직 연결되지 않아 영상을 올리지 않습니다.")
-        return
-    folder = Path("posts") / datetime.now(timezone(timedelta(hours=9))).date().isoformat()
-    if not (folder / "posted.json").exists():
-        sys.exit(f"{folder}: 아침 편이 발행되지 않아 영상을 만들지 않습니다.")
+def publish(folder):
+    """한 편을 올리고 (새로 올렸는지, 오류 목록)을 돌려준다."""
     record = folder / "video.json"
     done = json.loads(record.read_text()) if record.exists() else {}
     todo = [name for name in ("instagram", "youtube") if name not in done]
-    if not todo:
-        print("이미 발행했습니다.")
-        return
     spec = json.loads((folder / "content.json").read_text(encoding="utf-8"))
+    if not todo or not storyboard(spec):
+        print(f"{folder}: 올릴 영상이 없습니다.")
+        return False, []
     caption = (folder / "caption.txt").read_text(encoding="utf-8").strip()
     errors = []
     with tempfile.TemporaryDirectory() as t:
         video = Path(t, "video.mp4")
-        if not render(folder, video):
-            print("이 편은 영상으로 만들지 않습니다.")
-            return
+        render(folder, video)
         for name in todo:  # 한 곳이 실패해도 다른 곳에는 올린다
             def save(result, name=name):
                 done[name] = result
+                if result is None:
+                    del done[name]
                 record.write_text(json.dumps(done, ensure_ascii=False))
             try:
                 if name == "instagram":
@@ -98,11 +100,28 @@ def main():
                 else:
                     to_youtube(video, caption, spec, save)
             except (ApiError, youtube.YouTubeError, OSError, KeyError, SystemExit) as e:
-                errors.append(f"{name}: {e}")
-    if any("id" in done.get(name, {}) for name in todo) and os.environ.get("GITHUB_OUTPUT"):
+                errors.append(f"{folder} {name}: {e}")
+    print(folder, "영상 발행 결과:", done)
+    return any("id" in done.get(name, {}) for name in todo), errors
+
+
+def main():
+    if not youtube.ready():  # 릴스와 쇼츠는 함께 올린다
+        print("유튜브가 아직 연결되지 않아 영상을 올리지 않습니다.")
+        return
+    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+    posted, errors = [], []
+    for card in sorted(Path("posts").glob(f"{today}*/posted.json")):
+        try:
+            new, failed = publish(card.parent)
+        except (OSError, KeyError, ValueError, SystemExit, subprocess.CalledProcessError) as e:  # 영상을 만들지 못해도 다음 편은 올린다
+            new, failed = False, [f"{card.parent} 영상 만들기: {type(e).__name__} {e}"]
+        if new:
+            posted.append(card.parent.as_posix())
+        errors += failed
+    if posted and os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-            f.write(f"folder={folder.as_posix()}\n")
-    print("영상 발행 결과:", done)
+            f.write(f"folder={' '.join(posted)}\n")
     if errors:
         sys.exit("\n".join(errors))
 
