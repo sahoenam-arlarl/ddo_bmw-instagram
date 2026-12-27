@@ -6,7 +6,8 @@ import urllib.parse
 import urllib.request
 
 HANDLE = "@ddobmw"  # 이 채널이 아니면 올리지 않는다
-KEYS = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")
+CLIENT_ID = "175368751039-plsj45pi2mpls6dap0d6ps2v8l6d398g.apps.googleusercontent.com"  # 구글 프로젝트 ddobmw. 공개되어도 되는 값
+KEYS = ("YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")
 
 
 class YouTubeError(Exception):
@@ -28,8 +29,8 @@ def request(url, data=None, headers=None, method="POST"):
 
 
 def access_token():
-    client, secret, refresh = (os.environ[k].strip() for k in KEYS)
-    data = urllib.parse.urlencode({"client_id": client, "client_secret": secret, "refresh_token": refresh, "grant_type": "refresh_token"}).encode()
+    secret, refresh = (os.environ[k].strip() for k in KEYS)
+    data = urllib.parse.urlencode({"client_id": CLIENT_ID, "client_secret": secret, "refresh_token": refresh, "grant_type": "refresh_token"}).encode()
     with request("https://oauth2.googleapis.com/token", data) as res:
         return json.load(res)["access_token"]
 
