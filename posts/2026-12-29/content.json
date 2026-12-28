@@ -1,0 +1,305 @@
+{
+ "name": "또비 ddo_bmw",
+ "date": "2026. 12. 29",
+ "kind": "news",
+ "topic": "닷지 슈퍼 비 1호차 경매 등 1월에 만날 고성능차 3대",
+ "drive": {
+  "dodge-super-bee.jpg": {
+   "to": "right",
+   "wheels": [
+    [
+     329.5,
+     309.3,
+     25,
+     31
+    ],
+    [
+     143,
+     281.2,
+     15.4,
+     27.4
+    ]
+   ]
+  },
+  "dodge-super-bee-rear.jpg": {
+   "to": "right",
+   "wheels": [
+    [
+     620,
+     369,
+     27.5,
+     37
+    ],
+    [
+     315.7,
+     378.8,
+     31,
+     41.6
+    ]
+   ]
+  },
+  "honda-civic-hrc.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     1114,
+     806.5,
+     58,
+     121
+    ],
+    [
+     1492.5,
+     719,
+     32,
+     84
+    ]
+   ]
+  },
+  "nissan-fairlady-z.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     329.7,
+     307.6,
+     40.4,
+     49.2
+    ],
+    [
+     644,
+     266.4,
+     26,
+     39.4
+    ]
+   ]
+  },
+  "nissan-fairlady-z-custom.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     254.8,
+     211.6,
+     25,
+     36.3
+    ],
+    [
+     429,
+     187,
+     13.6,
+     25.6
+    ]
+   ]
+  }
+ },
+ "cards": [
+  {
+   "type": "cover",
+   "bg": "#FFD21F",
+   "fg": "#111111",
+   "photo": "dodge-super-bee.jpg",
+   "title": "600마력 슈퍼 비,\n1호차가 경매로",
+   "sub": "HRC 시빅 타입 R, 페어레이디 Z까지\n1월에 만날 고성능차 3대",
+   "source": "사진 Dodge"
+  },
+  {
+   "type": "car",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "photo": "dodge-super-bee.jpg",
+   "short": "닷지 차저 슈퍼 비",
+   "title": "역대 가장 강한 슈퍼 비,\n1호차 자선 경매",
+   "number": "600",
+   "unit": "마력",
+   "caption": "3.0리터 직렬 6기통 트윈터보,\n경매는 한국시간 1월 31일",
+   "facts": [
+    [
+     "경매",
+     "1월 31일 (한국시간)"
+    ],
+    [
+     "장소",
+     "미국 스코츠데일"
+    ],
+    [
+     "수익",
+     "전액 화상 환자 단체 기부"
+    ]
+   ],
+   "source": "출처 Dodge, Autoblog, Mopar Insiders · 사진 Dodge"
+  },
+  {
+   "type": "spec",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "title": "차저 슈퍼 비 성능·제원",
+   "photo": "dodge-super-bee-rear.jpg",
+   "focus": "50% 60%",
+   "specs": [
+    [
+     "최고출력",
+     "600마력 (hp)"
+    ],
+    [
+     "최대토크",
+     "531lb-ft (약 720Nm)"
+    ],
+    [
+     "0→97km/h",
+     "3.6초"
+    ],
+    [
+     "400m 가속",
+     "11.8초"
+    ],
+    [
+     "변속기",
+     "8단 자동, 사륜구동"
+    ],
+    [
+     "브레이크",
+     "브렘보 16인치, 앞 6피스톤"
+    ],
+    [
+     "타이어",
+     "네 바퀴 305/35ZR20"
+    ]
+   ],
+   "price": "9만 9,995달러부터",
+   "price_note": "미국 가격, 운송비 별도\n1호차는 최저가 없이 경매",
+   "source": "출처 Dodge, Autoblog, Mopar Insiders · 사진 Dodge"
+  },
+  {
+   "type": "car",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "photo": "honda-civic-hrc.jpg",
+   "short": "HRC 시빅 타입 R",
+   "title": "레이싱팀이 다듬은\nHRC 시빅 타입 R",
+   "number": "1.15",
+   "unit": "공개",
+   "caption": "도쿄 오토살롱에서 첫 공개,\n양산을 앞둔 모델",
+   "facts": [
+    [
+     "성격",
+     "시판 예정 모델"
+    ],
+    [
+     "출력",
+     "미공개"
+    ],
+    [
+     "가격",
+     "미공개"
+    ]
+   ],
+   "source": "출처 Honda · 사진 Honda (2026년 1월 콘셉트)"
+  },
+  {
+   "type": "spec",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "title": "바탕이 된 시빅 타입 R 제원",
+   "photo": "honda-civic-hrc-rear.jpg",
+   "focus": "50% 45%",
+   "specs": [
+    [
+     "엔진",
+     "2.0리터 가솔린 터보"
+    ],
+    [
+     "최고출력",
+     "315마력 (hp)"
+    ],
+    [
+     "최대토크",
+     "310lb-ft (약 420Nm)"
+    ],
+    [
+     "변속기",
+     "6단 수동"
+    ],
+    [
+     "무게",
+     "약 1,446kg"
+    ],
+    [
+     "차체",
+     "길이 약 4,595mm"
+    ],
+    [
+     "타이어",
+     "265/30ZR19"
+    ]
+   ],
+   "price": "HRC 미공개",
+   "price_note": "2027년형 시빅 타입 R은 미국에서\n4만 9,990달러 (운송비 포함)",
+   "source": "미국 2027년형 기준 · 출처 Honda, Speed Sport Life · 사진 Honda (콘셉트)"
+  },
+  {
+   "type": "car",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "photo": "nissan-fairlady-z.jpg",
+   "short": "닛산 페어레이디 Z",
+   "title": "새 단장한 페어레이디 Z,\n도쿄에 특별판 전시",
+   "number": "405",
+   "unit": "마력",
+   "caption": "3.0리터 V6 트윈터보,\n뒷바퀴굴림",
+   "facts": [
+    [
+     "전시",
+     "1월 15~17일 도쿄"
+    ],
+    [
+     "특별판",
+     "초록과 금색, NISMO 부품"
+    ],
+    [
+     "판매",
+     "특별판은 전시용"
+    ]
+   ],
+   "source": "출처 Nissan, Transcar · 사진 Nissan (2026년 8월 개선 모델)"
+  },
+  {
+   "type": "spec",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "title": "페어레이디 Z 성능·제원",
+   "photo": "nissan-fairlady-z-custom.jpg",
+   "focus": "50% 50%",
+   "specs": [
+    [
+     "엔진",
+     "3.0리터 V6 트윈터보"
+    ],
+    [
+     "최고출력",
+     "405마력 (PS)"
+    ],
+    [
+     "최대토크",
+     "475Nm"
+    ],
+    [
+     "변속기",
+     "6단 수동 / 9단 자동"
+    ],
+    [
+     "구동",
+     "뒷바퀴굴림"
+    ],
+    [
+     "차체",
+     "길이 4,410mm, 너비 1,845mm"
+    ],
+    [
+     "높이",
+     "1,315mm"
+    ]
+   ],
+   "price": "573만 7,600엔부터",
+   "price_note": "일본 가격, 세금 포함\n사진 속 특별판은 판매 계획 미공개",
+   "source": "일본 사양 · 출처 Nissan, Transcar · 사진 Nissan"
+  }
+ ]
+}
