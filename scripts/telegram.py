@@ -66,7 +66,7 @@ def video_text():
         topic = json.loads(Path(folder, "content.json").read_text(encoding="utf-8")).get("topic", "")
         links = [f"{name}: {video[key]['url']}" for key, name in (("instagram", "릴스"), ("youtube", "쇼츠")) if video.get(key, {}).get("url")]
         parts.append(f"[또비] ✅ 영상 발행 완료\n{Path(folder).name} · {topic}\n" + "\n".join(links))
-    if os.environ.get("JOB_STATUS") != "success":
+    if os.environ.get("JOB_STATUS") not in ("success", "cancelled"):
         parts.append(f"[또비] ❌ 영상 발행 중 실패한 단계가 있습니다.\n실행 기록에서 원인을 확인해 주세요.\n{os.environ.get('RUN_URL', '')}")
     return "\n\n".join(parts) or None
 

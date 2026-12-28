@@ -81,7 +81,7 @@ def check():
         if not render(folder, video):
             sys.exit(f"{folder}: 영상으로 만들지 않는 편입니다.")
         base, uid = find_account()
-        reel_container(base, uid, video, "연결 시험")
+        upload_reel(base, uid, video, "연결 시험")
     print("인스타그램이 영상을 받아들였습니다. 발행은 하지 않았습니다.")
     if youtube.ready():
         youtube.connect()
