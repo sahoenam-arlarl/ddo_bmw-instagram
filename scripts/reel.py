@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """사용법: python3 scripts/reel.py posts/YYYY-MM-DD 결과.mp4
-카드뉴스의 content.json과 photos/로 1080x1920 세로 영상을 만든다. (Chrome, Pillow, numpy, ffmpeg 필요)
+한 편의 content.json과 photos/로 1080x1920 세로 영상을 만든다. (Chrome, Pillow, numpy, ffmpeg 필요)
 차가 움직이는 장면은 drive.py 맨 위의 두 가지가 있을 때만 들어간다.
 
 표지(cover), 소식(car), 제원(spec), 글 목록(list), 사고 그림(case), 순위(rank)를 장면으로 쓰고 팔로우 안내로 끝낸다.

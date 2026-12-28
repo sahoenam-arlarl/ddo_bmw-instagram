@@ -41,6 +41,6 @@
 
 ## 만들기
 1. `drafts/YYYY-MM-DD-HHMM/`에 `ranking.json`, `caption.txt`, `photos/`를 둡니다. 형식은 `posts/2026-12-30-1000/`, 수치 없는 자료는 `posts/2026-12-31-1000/`을 봅니다.
-2. `python3 scripts/ranking.py <폴더>`, `python3 scripts/render.py <폴더>` 순서로 만들고, 수치와 모든 장을 눈으로 확인합니다.
-3. README의 "릴스·쇼츠 영상"대로 표지 사진의 mask를 만들고, `drive`는 `ranking.json`에 적은 뒤 `scripts/ranking.py`를 다시 돌립니다(`content.json`에 직접 적으면 지워집니다). `scripts/reel.py`로 만들어 몇 장면을 확인합니다. 본보기는 `posts/2026-12-30-1400/`입니다.
+2. `python3 scripts/ranking.py <폴더>`로 `content.json`을 만들고 수치를 확인합니다. 카드 이미지는 2026-12-28부터 만들지 않습니다.
+3. README의 "릴스·쇼츠 영상"대로 표지 사진의 mask를 만들고, `drive`는 `ranking.json`에 적은 뒤 `scripts/ranking.py`를 다시 돌립니다(`content.json`에 직접 적으면 지워집니다). `scripts/reel.py`로 만들어 모든 장면을 확인합니다. 본보기는 `posts/2026-12-30-1400/`입니다.
 4. `posts/`로 옮겨 main에 푸시합니다. 그 시각이 되면 예약 실행이 발행합니다.

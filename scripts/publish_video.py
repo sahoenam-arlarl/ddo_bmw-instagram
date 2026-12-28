@@ -1,4 +1,7 @@
-"""오늘(한국시간) 발행된 카드뉴스를 모두 세로 영상으로 만들어 릴스와 쇼츠에 올린다.
+"""오늘(한국시간) 편을 세로 영상으로 만들어 릴스와 쇼츠에 올린다.
+
+posts/YYYY-MM-DD/       매일 아침 편. 푸시하면 바로 올린다
+posts/YYYY-MM-DD-HHMM/  추가 편. 그 시각이 되기 전에는 올리지 않는다
 
 python3 scripts/publish_video.py          발행. 결과를 각 폴더의 video.json에 적고, 이미 올린 곳은 건너뛴다
 python3 scripts/publish_video.py --check  가장 최근 편으로 영상을 만들어 인스타그램이 받아들이는지만 본다. 발행하지 않는다
@@ -17,7 +20,7 @@ from pathlib import Path
 
 import youtube
 from ig import TOKEN, ApiError, call, find_account
-from publish import wait
+from publish import wait, write_history
 from reel import render, storyboard
 
 
@@ -72,7 +75,7 @@ def to_youtube(video, caption, spec, save):
 
 
 def check():
-    folder = max(p.parent for p in Path("posts").glob("????-??-??/posted.json"))
+    folder = max(p.parent for p in Path("posts").glob("????-??-??/video.json"))
     with tempfile.TemporaryDirectory() as t:
         video = Path(t, "video.mp4")
         if not render(folder, video):
@@ -118,20 +121,34 @@ def publish(folder):
     return any("id" in done.get(name, {}) for name in todo), errors
 
 
+def due_folders(now):
+    day = now.date().isoformat()
+    due = []
+    for folder in sorted(Path("posts").glob(f"{day}*")):
+        slot = re.fullmatch(re.escape(day) + r"(?:-([0-2]\d[0-5]\d))?", folder.name)
+        if not slot or not (folder / "caption.txt").exists():
+            continue
+        if slot[1] and now.strftime("%H%M") < slot[1]:
+            print(f"{folder}: 아직 발행 시각이 아닙니다.")
+        else:
+            due.append(folder)
+    return due
+
+
 def main():
     if not youtube.ready():  # 릴스와 쇼츠는 함께 올린다
         print("유튜브가 아직 연결되지 않아 영상을 올리지 않습니다.")
         return
-    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
     posted, errors = [], []
-    for card in sorted(Path("posts").glob(f"{today}*/posted.json")):
+    for folder in due_folders(datetime.now(timezone(timedelta(hours=9)))):  # 한국시간
         try:
-            new, failed = publish(card.parent)
+            new, failed = publish(folder)
         except (OSError, KeyError, ValueError, SystemExit, subprocess.CalledProcessError) as e:  # 영상을 만들지 못해도 다음 편은 올린다
-            new, failed = False, [f"{card.parent} 영상 만들기: {type(e).__name__} {e}"]
+            new, failed = False, [f"{folder} 영상 만들기: {type(e).__name__} {e}"]
         if new:
-            posted.append(card.parent.as_posix())
+            posted.append(folder.as_posix())
         errors += failed
+    write_history()
     if posted and os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"folder={' '.join(posted)}\n")
