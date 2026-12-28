@@ -53,16 +53,23 @@ def publish(folder, base, uid, raw):
 
 
 def write_history():
+    """카드나 영상으로 발행한 모든 편을 적는다. 주제가 겹치지 않게 고를 때 쓴다."""
+    def read(path):
+        return json.loads(path.read_text()) if path.exists() else {}
+
     rows = []
-    for done in sorted(Path("posts").glob("*/posted.json")):
-        posted = json.loads(done.read_text())
-        spec = json.loads((done.parent / "content.json").read_text(encoding="utf-8"))
+    for folder in sorted(p for p in Path("posts").iterdir() if p.is_dir()):
+        posted, video = read(folder / "posted.json"), read(folder / "video.json")
+        if not posted and not video:
+            continue
+        spec = json.loads((folder / "content.json").read_text(encoding="utf-8"))
         cars = " / ".join(c.get("short", c["title"]).replace("\n", " ") for c in spec["cards"] if c["type"] == "car")
-        rows.append([done.parent.name, spec.get("kind", "news"), spec.get("topic", ""), cars, posted["id"], posted.get("permalink", "")])
+        rows.append([folder.name, spec.get("kind", "news"), spec.get("topic", ""), cars, posted.get("id", ""), posted.get("permalink", ""),
+                     video.get("instagram", {}).get("url", ""), video.get("youtube", {}).get("url", "")])
     Path("data").mkdir(exist_ok=True)
     with open("data/history.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["date", "kind", "topic", "cars", "media_id", "permalink"])
+        w.writerow(["date", "kind", "topic", "cars", "media_id", "permalink", "reel", "shorts"])
         w.writerows(rows)
 
 

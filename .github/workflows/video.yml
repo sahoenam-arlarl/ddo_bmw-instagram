@@ -1,10 +1,12 @@
 name: video
 on:
   workflow_dispatch:
-  # 카드 발행이 끝날 때마다 그날 카드 가운데 영상이 없는 편을 올린다. 실패한 편은 다음 실행이 다시 시도한다
-  workflow_run:
-    workflows: [publish]
-    types: [completed]
+  # 시각이 붙은 폴더(posts/YYYY-MM-DD-HHMM/)와 실패한 편을 위한 예약 실행. 한국시간 10~22시 짝수 시 7분
+  schedule:
+    - cron: "7 1,3,5,7,9,11,13 * * *"
+  push:
+    branches: [main]
+    paths: ["posts/**/caption.txt"]
 permissions:
   contents: write
 concurrency: video
@@ -28,7 +30,7 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add posts
+          git add posts data
           git diff --cached --quiet || (git commit -m "Record published video" && git pull --rebase && git push)
       - name: 텔레그램 알림
         if: always()
