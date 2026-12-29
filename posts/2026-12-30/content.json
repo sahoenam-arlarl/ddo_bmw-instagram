@@ -1,0 +1,305 @@
+{
+ "name": "또비 ddo_bmw",
+ "date": "2026. 12. 30",
+ "kind": "news",
+ "topic": "전기 레인지로버 국내 인증 등 대형 전기 SUV 3대",
+ "drive": {
+  "range-rover-electric.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     529,
+     916,
+     65,
+     65
+    ],
+    [
+     1209,
+     917,
+     65,
+     65
+    ]
+   ]
+  },
+  "genesis-gv90.jpg": {
+   "to": "right",
+   "wheels": [
+    [
+     399,
+     623,
+     82,
+     82
+    ],
+    [
+     1204,
+     620,
+     82,
+     82
+    ]
+   ]
+  },
+  "genesis-gv90-front.jpg": {
+   "to": "right",
+   "wheels": [
+    [
+     804,
+     867,
+     70,
+     97
+    ],
+    [
+     241,
+     825,
+     47,
+     84
+    ]
+   ]
+  },
+  "bmw-ix5.jpg": {
+   "to": "right",
+   "wheels": [
+    [
+     320,
+     814,
+     69,
+     67
+    ],
+    [
+     1001,
+     819,
+     64,
+     65
+    ]
+   ]
+  },
+  "bmw-ix5-road.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     954,
+     791,
+     38,
+     92
+    ],
+    [
+     1221,
+     758,
+     22,
+     69
+    ]
+   ]
+  }
+ },
+ "cards": [
+  {
+   "type": "cover",
+   "bg": "#FFD21F",
+   "fg": "#111111",
+   "photo": "range-rover-electric.jpg",
+   "title": "전기 레인지로버,\n한국 인증 529km",
+   "sub": "제네시스 GV90, BMW iX5까지\n대형 전기 SUV 3대 비교",
+   "source": "사진 Range Rover"
+  },
+  {
+   "type": "car",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "photo": "range-rover-electric.jpg",
+   "short": "레인지로버 일렉트릭",
+   "title": "첫 전기 레인지로버,\n국내 인증 완료",
+   "number": "529",
+   "unit": "km",
+   "caption": "국내 인증 상온 복합 주행거리,\n2027년 중순 국내 출시 예정",
+   "facts": [
+    [
+     "도심",
+     "582km"
+    ],
+    [
+     "고속",
+     "465km"
+    ],
+    [
+     "저온",
+     "449km"
+    ]
+   ],
+   "source": "출처 탑라이더, JLR · 사진 Range Rover"
+  },
+  {
+   "type": "spec",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "title": "레인지로버 일렉트릭 제원",
+   "photo": "range-rover-electric-hill.jpg",
+   "focus": "50% 55%",
+   "specs": [
+    [
+     "최고출력",
+     "550마력 (PS)"
+    ],
+    [
+     "0→100km/h",
+     "4.5초"
+    ],
+    [
+     "배터리",
+     "124kWh, 800V"
+    ],
+    [
+     "급속 충전",
+     "10→80% 약 22분 (350kW)"
+    ],
+    [
+     "최대토크",
+     "850Nm"
+    ],
+    [
+     "공차중량",
+     "3,030kg (SWB)"
+    ],
+    [
+     "저온 주행",
+     "449km"
+    ]
+   ],
+   "price": "국내 미공개",
+   "price_note": "영국 가격은\n15만 4,070파운드부터",
+   "source": "출처 탑라이더, JLR, Electric Cars Report · 사진 Range Rover"
+  },
+  {
+   "type": "car",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "photo": "genesis-gv90.jpg",
+   "short": "제네시스 GV90",
+   "title": "GV90, 2027 대한민국\n올해의 차 선정",
+   "number": "500",
+   "unit": "km",
+   "caption": "22인치 휠 기준 주행거리,\n12월 28일 올해의 차 발표",
+   "facts": [
+    [
+     "선정",
+     "한국자동차전문기자협회"
+    ],
+    [
+     "발표",
+     "12월 28일"
+    ],
+    [
+     "점수",
+     "81.58점"
+    ]
+   ],
+   "source": "출처 탑라이더, 전자신문 · 사진 Genesis"
+  },
+  {
+   "type": "spec",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "title": "제네시스 GV90 제원",
+   "photo": "genesis-gv90-front.jpg",
+   "focus": "45% 60%",
+   "specs": [
+    [
+     "합산출력",
+     "490kW (약 666마력)"
+    ],
+    [
+     "최대토크",
+     "800Nm"
+    ],
+    [
+     "배터리",
+     "123.5kWh"
+    ],
+    [
+     "급속 충전",
+     "10→80% 약 22분 (350kW)"
+    ],
+    [
+     "길이",
+     "5,285mm"
+    ],
+    [
+     "휠베이스",
+     "3,245mm"
+    ],
+    [
+     "너비",
+     "2,030mm"
+    ]
+   ],
+   "price": "1억 3,950만원부터",
+   "price_note": "7인승 스탠다드 기준\n최상위 4인승은 2억 3,950만원",
+   "source": "출처 전자신문, 재감랩 · 사진 Genesis"
+  },
+  {
+   "type": "car",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "photo": "bmw-ix5.jpg",
+   "short": "BMW iX5 60 xDrive",
+   "title": "셋 중 가장 멀리,\nBMW iX5",
+   "number": "612",
+   "unit": "km",
+   "caption": "국내 인증 상온 복합 주행거리,\n2027년 상반기 국내 출시 계획",
+   "facts": [
+    [
+     "도심",
+     "646km"
+    ],
+    [
+     "고속",
+     "570km"
+    ],
+    [
+     "저온",
+     "575km"
+    ]
+   ],
+   "source": "출처 세계일보, BMW Group · 사진 BMW Group"
+  },
+  {
+   "type": "spec",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "title": "BMW iX5 60 xDrive 제원",
+   "photo": "bmw-ix5-road.jpg",
+   "focus": "45% 60%",
+   "specs": [
+    [
+     "최고출력",
+     "578마력 (유럽 기준)"
+    ],
+    [
+     "0→100km/h",
+     "4.6초"
+    ],
+    [
+     "배터리",
+     "가용 약 141kWh"
+    ],
+    [
+     "급속 충전",
+     "최대 460kW"
+    ],
+    [
+     "최대토크",
+     "805Nm"
+    ],
+    [
+     "공차중량",
+     "2,915kg"
+    ],
+    [
+     "길이",
+     "4,994mm"
+    ]
+   ],
+   "price": "국내 미공개",
+   "price_note": "미국 가격은 7만 9,800달러부터\n(탁송료 별도)",
+   "source": "출처 세계일보, BMW Group, EVSpecifications · 사진 BMW Group"
+  }
+ ]
+}
