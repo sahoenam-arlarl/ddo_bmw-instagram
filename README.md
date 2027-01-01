@@ -52,6 +52,13 @@
 - 한 곳이 실패해도 다른 곳에는 올리고 텔레그램으로 알립니다. 같은 날 다음 실행 때 실패한 곳에만 다시 올립니다. `video.json`에 `unknown`이 있으면 올라갔는지 직접 확인해야 합니다.
 - 발행 없이 시험하려면 Actions > check-token > Run workflow에서 영상 확인을 켭니다.
 
+### 직접 찍어 편집한 영상
+완성된 영상 파일을 예약할 때는 `posts/<날짜>-<시각>/`에 영상 파일, `caption.txt`, `content.json`을 넣습니다. 장면을 새로 만들지 않고 파일을 그대로 올립니다. 사용자가 확인한 영상만 넣습니다.
+- `content.json`: `{"kind": "own", "topic": "기록용 주제", "title": "유튜브 제목", "video": "video.mp4"}`
+- `"to": ["youtube"]`를 넣으면 유튜브에만 올립니다. 빼면 릴스와 유튜브에 모두 올립니다.
+- 가로 영상이나 긴 영상은 `"shorts": false`를 넣습니다. 제목에 #Shorts가 붙지 않습니다.
+- 파일 하나는 100MB보다 작아야 합니다. 번호판은 모두 가립니다.
+
 ## 해외 경매
 - **내용이 읽히는 곳:** Collecting Cars(collectingcars.com, 목록과 차별 상세, 현재 입찰가), RM Sotheby's 차별 상세 페이지(추정가), Gooding(goodingco.com, 출품 차 목록), classic-car-auctions.info(경매 결과 기사).
 - **2026-12-24에 읽지 못한 곳:** Bring a Trailer, Cars & Bids, Bonhams, Mecum 출품 목록, RM Sotheby's 전체 목록. 검색 결과 요약만 보고 쓰지 않습니다.
