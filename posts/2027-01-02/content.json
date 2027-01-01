@@ -1,0 +1,322 @@
+{
+ "name": "또비 ddo_bmw",
+ "date": "2027. 1. 2",
+ "kind": "news",
+ "topic": "2027년 초에 주목할 새 차 3대",
+ "drive": {
+  "jaguar-type01-street.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     624,
+     612,
+     79,
+     86
+    ],
+    [
+     1359,
+     542,
+     64,
+     77
+    ]
+   ]
+  },
+  "jaguar-type01.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     557,
+     752,
+     95,
+     102
+    ],
+    [
+     1433,
+     689,
+     75,
+     92
+    ]
+   ]
+  },
+  "landcruiser-fj-field.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     1127,
+     662,
+     50,
+     106
+    ],
+    [
+     1498,
+     653,
+     23,
+     77
+    ]
+   ]
+  },
+  "landcruiser-fj.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     923,
+     790,
+     66,
+     115
+    ],
+    [
+     1532,
+     745,
+     53,
+     101
+    ]
+   ]
+  },
+  "revuelto-sv-road.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     1137,
+     469,
+     44,
+     122
+    ],
+    [
+     1510,
+     403,
+     24,
+     95
+    ]
+   ]
+  },
+  "revuelto-sv.jpg": {
+   "to": "left",
+   "wheels": [
+    [
+     519,
+     622,
+     84,
+     83
+    ],
+    [
+     1327,
+     606,
+     90,
+     91
+    ]
+   ]
+  }
+ },
+ "cards": [
+  {
+   "type": "cover",
+   "bg": "#FFD21F",
+   "fg": "#111111",
+   "photo": "revuelto-sv.jpg",
+   "title": "2027년 초에\n주목할 새 차 3대",
+   "sub": "재규어 타입 01, 레부엘토 SV,\n랜드크루저 FJ",
+   "source": "사진 Lamborghini"
+  },
+  {
+   "type": "car",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "photo": "jaguar-type01.jpg",
+   "short": "재규어 타입 01",
+   "title": "전기차로 돌아온\n재규어 타입 01",
+   "number": "1,030",
+   "unit": "마력",
+   "caption": "2027년 상반기 국내 사전 주문,\n하반기 국내 공개 예정",
+   "facts": [
+    [
+     "주문",
+     "2027 상반기"
+    ],
+    [
+     "국내 공개",
+     "2027 하반기"
+    ],
+    [
+     "전압",
+     "850V"
+    ]
+   ],
+   "source": "출처 JLR, 디지털데일리 · 사진 Jaguar"
+  },
+  {
+   "type": "spec",
+   "bg": "#1D2FD6",
+   "fg": "#FFFFFF",
+   "title": "타입 01 성능·제원",
+   "photo": "jaguar-type01-street.jpg",
+   "focus": "55% 55%",
+   "specs": [
+    [
+     "0→100km/h",
+     "3.2초"
+    ],
+    [
+     "배터리",
+     "118kWh, 850V"
+    ],
+    [
+     "주행거리",
+     "최대 720km (WLTP 예상)"
+    ],
+    [
+     "급속 충전",
+     "13분에 최대 321km분"
+    ],
+    [
+     "최대토크",
+     "1,365Nm"
+    ],
+    [
+     "구동",
+     "모터 3개"
+    ],
+    [
+     "차체",
+     "길이 5,235mm"
+    ]
+   ],
+   "price": "국내 미공개",
+   "price_note": "영국 13만 파운드부터\n미국 13만 500달러부터",
+   "source": "제조사 예상치 · 출처 JLR, 디지털데일리 · 사진 Jaguar"
+  },
+  {
+   "type": "car",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "photo": "revuelto-sv.jpg",
+   "short": "람보르기니 레부엘토 SV",
+   "title": "가장 강한 양산 람보,\n레부엘토 SV",
+   "number": "1,065",
+   "unit": "마력",
+   "caption": "1월 15~17일 도쿄오토살롱에서\n일본 일반 관람객에 첫 공개",
+   "facts": [
+    [
+     "한정",
+     "1,963대"
+    ],
+    [
+     "공개",
+     "1월 15일"
+    ],
+    [
+     "장소",
+     "도쿄"
+    ]
+   ],
+   "source": "출처 Lamborghini, Top Gear · 사진 Lamborghini"
+  },
+  {
+   "type": "spec",
+   "bg": "#C9211B",
+   "fg": "#FFFFFF",
+   "title": "레부엘토 SV 성능·제원",
+   "photo": "revuelto-sv-road.jpg",
+   "focus": "50% 55%",
+   "specs": [
+    [
+     "엔진",
+     "V12 6.5L + 모터 3개"
+    ],
+    [
+     "0→100km/h",
+     "2.4초"
+    ],
+    [
+     "최고속도",
+     "345km/h 이상"
+    ],
+    [
+     "한정 생산",
+     "1,963대"
+    ],
+    [
+     "최대토크",
+     "1,425Nm"
+    ],
+    [
+     "변속기",
+     "8단 듀얼클러치"
+    ],
+    [
+     "배터리",
+     "7.3kWh"
+    ]
+   ],
+   "price": "국내 미공개",
+   "price_note": "미국 74만 1,172달러부터\n(옵션 제외)",
+   "source": "출처 Lamborghini, Motor1 · 사진 Lamborghini"
+  },
+  {
+   "type": "car",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "photo": "landcruiser-fj.jpg",
+   "short": "랜드크루저 FJ",
+   "title": "둥근 눈을 단\n랜드크루저 FJ",
+   "number": "1/18",
+   "unit": "일본 발매",
+   "caption": "둥근 헤드램프와 전용 범퍼를\n선택할 수 있는 개선 모델",
+   "facts": [
+    [
+     "발매",
+     "1월 18일"
+    ],
+    [
+     "지역",
+     "일본"
+    ],
+    [
+     "좌석",
+     "5인승"
+    ]
+   ],
+   "source": "출처 Toyota · 사진 Toyota"
+  },
+  {
+   "type": "spec",
+   "bg": "#B5CDBD",
+   "fg": "#10231A",
+   "title": "랜드크루저 FJ 제원",
+   "photo": "landcruiser-fj-field.jpg",
+   "focus": "50% 50%",
+   "specs": [
+    [
+     "엔진",
+     "2.7L 4기통 가솔린"
+    ],
+    [
+     "최고출력",
+     "120kW (163마력)"
+    ],
+    [
+     "구동",
+     "파트타임 4WD, 6단 자동"
+    ],
+    [
+     "차체",
+     "길이 4,575mm, 너비 1,855mm"
+    ],
+    [
+     "최대토크",
+     "246Nm"
+    ],
+    [
+     "연비",
+     "8.7km/L (WLTC)"
+    ],
+    [
+     "좌석",
+     "5인승"
+    ]
+   ],
+   "price": "450만 100엔",
+   "price_note": "일본 기본 모델, 세금 포함\n국내 출시는 미공개",
+   "source": "출처 Toyota · 사진 Toyota (기본 램프 모델)"
+  }
+ ]
+}
