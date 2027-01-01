@@ -2,6 +2,7 @@
 
 posts/YYYY-MM-DD/       매일 아침 편. 푸시하면 바로 올린다
 posts/YYYY-MM-DD-HHMM/  추가 편. 그 시각이 되기 전에는 올리지 않는다
+content.json에 video가 있으면 영상을 새로 만들지 않고 폴더에 든 그 파일을 올린다
 
 python3 scripts/publish_video.py          발행. 결과를 각 폴더의 video.json에 적고, 이미 올린 곳은 건너뛴다
 python3 scripts/publish_video.py --check  가장 최근 편으로 영상을 만들어 인스타그램이 받아들이는지만 본다. 발행하지 않는다
@@ -64,11 +65,12 @@ def to_instagram(video, caption, save):
 
 def to_youtube(video, caption, spec, save):
     tags = re.findall(r"#(\S+)", caption)
-    title = spec["cards"][0]["title"].replace("\n", " ")
-    moving = any(card.get("photo") in spec.get("drive", {}) for card in spec["cards"])
+    short = spec.get("shorts", True)
+    title = spec["title"] if "video" in spec else spec["cards"][0]["title"].replace("\n", " ")
+    moving = any(card.get("photo") in spec.get("drive", {}) for card in spec.get("cards", []))
     save({"unknown": "올리는 중 멈췄습니다. 유튜브를 확인하고, 올라가지 않았으면 이 항목을 지우세요."})
     try:
-        save(youtube.upload(video, f"{title} #Shorts", caption, tags, moving))
+        save(youtube.upload(video, f"{title} #Shorts" if short else title, caption, tags, moving, short))
     except youtube.YouTubeError:  # 유튜브가 거절한 것이 확실하니 다음에 다시 올린다
         save(None)
         raise
@@ -94,16 +96,19 @@ def publish(folder):
     """한 편을 올리고 (새로 올렸는지, 오류 목록)을 돌려준다."""
     record = folder / "video.json"
     done = json.loads(record.read_text()) if record.exists() else {}
-    todo = [name for name in ("instagram", "youtube") if name not in done]
     spec = json.loads((folder / "content.json").read_text(encoding="utf-8"))
-    if not todo or not storyboard(spec):
+    todo = [name for name in spec.get("to", ("instagram", "youtube")) if name not in done]
+    if not todo or not ("video" in spec or storyboard(spec)):
         print(f"{folder}: 올릴 영상이 없습니다.")
         return False, []
     caption = (folder / "caption.txt").read_text(encoding="utf-8").strip()
     errors = []
     with tempfile.TemporaryDirectory() as t:
-        video = Path(t, "video.mp4")
-        render(folder, video)
+        if "video" in spec:
+            video = folder / spec["video"]
+        else:
+            video = Path(t, "video.mp4")
+            render(folder, video)
         for name in todo:  # 한 곳이 실패해도 다른 곳에는 올린다
             def save(result, name=name):
                 done[name] = result

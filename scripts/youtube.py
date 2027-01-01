@@ -45,8 +45,8 @@ def connect():
     return token
 
 
-def upload(path, title, description, tags, altered):
-    """공개로 올리고 쇼츠 주소를 돌려준다. altered: 사진을 움직여 만든 장면이 있으면 True (유튜브의 변경된 콘텐츠 표시)"""
+def upload(path, title, description, tags, altered, short=True):
+    """공개로 올리고 영상 주소를 돌려준다. short: 쇼츠면 True. altered: 사진을 움직여 만든 장면이 있으면 True (유튜브의 변경된 콘텐츠 표시)"""
     auth = {"Authorization": f"Bearer {connect()}"}
     meta = {"snippet": {"title": title[:100], "description": description, "tags": tags, "categoryId": "2", "defaultLanguage": "ko"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": altered}}
@@ -58,4 +58,4 @@ def upload(path, title, description, tags, altered):
         video = json.load(res)
     status = video.get("status", {}).get("privacyStatus")
     print("유튜브 채널:", video.get("snippet", {}).get("channelTitle"), "공개 상태:", status)
-    return {"id": video["id"], "url": f"https://www.youtube.com/shorts/{video['id']}", "privacy": status}
+    return {"id": video["id"], "url": f"https://www.youtube.com/{'shorts/' if short else 'watch?v='}{video['id']}", "privacy": status}

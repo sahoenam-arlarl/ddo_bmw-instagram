@@ -63,7 +63,7 @@ def write_history():
         if not posted and not video:
             continue
         spec = json.loads((folder / "content.json").read_text(encoding="utf-8"))
-        cars = " / ".join(c.get("short", c["title"]).replace("\n", " ") for c in spec["cards"] if c["type"] == "car")
+        cars = " / ".join(c.get("short", c["title"]).replace("\n", " ") for c in spec.get("cards", []) if c["type"] == "car")
         rows.append([folder.name, spec.get("kind", "news"), spec.get("topic", ""), cars, posted.get("id", ""), posted.get("permalink", ""),
                      video.get("instagram", {}).get("url", ""), video.get("youtube", {}).get("url", "")])
     Path("data").mkdir(exist_ok=True)
